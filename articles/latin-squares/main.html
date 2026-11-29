@@ -1,0 +1,957 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>Attacking Latin Squares with a Devin Subscription</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main.css' rel='stylesheet' type='text/css' /> 
+<meta content='main.tex' name='src' /> 
+<style>
+body{max-width:900px;margin:0 auto;padding:0 16px 48px;line-height:1.5;}
+img{max-width:100%;}
+.res-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 24px;}
+.res-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #c8c8c8;border-radius:6px;color:#222;text-decoration:none;font-family:Tahoma,sans-serif;font-size:14px;background:#fafafa;}
+.res-link:hover{background:#eee;}
+.article-fig{display:block;margin:1em auto;max-width:100%;height:auto;}
+</style>
+</head><body>
+   <div class='maketitle'>
+<h1 style="text-align: center;font-family: Tahoma, sans-serif;font-size: 35px;cursor:pointer;" onclick="window.location.href='https://mrmineev.github.io/'">MrMineev</h1>
+<div class="res-links">
+<a class="res-link" href="https://github.com/MrMineev/latin-squares-asymptotics"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub repository (papers and Lean 4 proof)</span></a>
+<a class="res-link" href="latin_overview.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg><span>This overview</span></a>
+<a class="res-link" href="latin_squares.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg><span>Main paper: full proof of the 3/2 theorem</span></a>
+<a class="res-link" href="latin_rate.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg><span>Explicit error term (unverified claim)</span></a>
+<a class="res-link" href="latin_constants.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg><span>Constants and numerics (companion note)</span></a>
+</div>
+<h2 class='titleHead'>Attacking Latin Squares with a Devin Subscription</h2>
+<div class='author'><span class='cmr-12'>Daniel Alex Mineev</span></div><br />
+<div class='date'><span class='cmr-12'>November 2026</span></div>
+   </div>
+   <section class='abstract' role='doc-abstract'> 
+<h3 class='abstracttitle'>
+<span class='cmbx-9'>Abstract</span>
+</h3>
+     <!-- l. 34 --><p class='noindent'><span class='cmr-9'>Let</span> <img alt='Ln  ' class='math' src='main0x.svg' /> <span class='cmr-9'>be the number of Latin squares of order</span> <img alt='n  ' class='math' src='main1x.svg' /><span class='cmr-9'>. The classical bounds, from the van der Waerden permanent bound
+     </span><span class='cmr-9'>and Brégman’s theorem, determine</span> <img alt='Ln  ' class='math' src='main2x.svg' /> <span class='cmr-9'>up to a factor</span> <img alt='eΘ(nln2n)  ' class='math' src='main3x.svg' /><span class='cmr-9'>. We prove</span>
+     </p>
+   <div class='math-display'>
+<img alt=' 2          3                   2
+n (ln n− 2)+ 2 nlnn − n ≤ ln Ln ≤ n (ln n− 2)+ cnlnn+ O(n)
+' class='math-display' src='main4x.svg' /></div>
+     <!-- l. 38 --><p class='indent'>     <span class='cmr-9'>for an explicit constant</span> <img alt='c  ' class='math' src='main5x.svg' /><span class='cmr-9'>, so</span> <img alt='        2 n2Θ(nlnn)
+Ln = (n∕e ) e  ' class='math' src='main6x.svg' /><span class='cmr-9'>, and then that the lower bound gives the right coefficient,</span>
+     </p>
+   <div class='math-display'>
+<img alt='ln Ln = n2(ln n− 2)+ (32 +o(1))nln n.
+' class='math-display' src='main7x.svg' /></div>
+     <!-- l. 41 --><p class='indent'>    <span class='cmr-9'>Both statements are formally verified in Lean 4. Finally we describe a claimed explicit rate, which is not formalized:</span>
+     </p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='ln Ln = n2(lnn − 2) + 32 nlnn+ O (n (lnn)11∕12(lnln n)1∕12).
+' class='math-display' src='main8x.svg' /></div>
+     <!-- l. 44 --><p class='indent'>    <span class='cmr-9'>Section 1 gives the proof of the</span> <img alt='O (n ln n)  ' class='math' src='main9x.svg' /> <span class='cmr-9'>gap in full. Sections 2 and 3 are overviews: they state the key theorems
+     </span><span class='cmr-9'>behind the two sharper results and show how they combine; the proofs of these theorems are in the accompanying
+     </span><span class='cmr-9'>papers </span><span class='cite'><span class='cmr-9'>[</span><a href='#Xmain'><span class='cmr-9'>1</span></a><span class='cmr-9'>, </span><a href='#Xrate'><span class='cmr-9'>2</span></a><span class='cmr-9'>]</span></span><span class='cmr-9'>.</span>
+     </p><!-- l. 48 --><p class='noindent'><span class='cmbx-9'>Authorship. </span><span class='cmr-9'>This overview was written with AI assistance (Devin, an AI system built by Cognition AI). The author
+     </span><span class='cmr-9'>has worked through only the proof of the</span> <img alt='O(nlnn)  ' class='math' src='main10x.svg' /> <span class='cmr-9'>gap in Section 1; Sections 2 and 3 summarize results produced
+     </span><span class='cmr-9'>by the AI system, which the author has not verified. The</span> <img alt='(32 + o(1))  ' class='math' src='main11x.svg' /> <span class='cmr-9'>theorem is certified by the Lean proof.</span>
+</p>
+</section>
+   <h3 class='likesectionHead'><a id='x1-1000'></a>Contents</h3>
+   <div class='tableofcontents'>
+    <span class='sectionToc'>1 <a href='#x1-20001' id='QQ2-1-2'><img alt='O(nlnn)  ' class='math' src='main12x.svg' /> gap</a></span>
+<br />     <span class='subsectionToc'>1.1 <a href='#x1-30001.1' id='QQ2-1-3'>Constants</a></span>
+<br />     <span class='subsectionToc'>1.2 <a href='#x1-40001.2' id='QQ2-1-4'>Overview</a></span>
+<br />     <span class='subsectionToc'>1.3 <a href='#x1-50001.3' id='QQ2-1-5'>Row Bound</a></span>
+<br />     <span class='subsectionToc'>1.4 <a href='#x1-60001.4' id='QQ2-1-6'>Exchangeability</a></span>
+<br />    <span class='sectionToc'>2 <a href='#x1-70002' id='QQ2-1-7'><img alt='o(n ln n)  ' class='math' src='main13x.svg' /> gap overview</a></span>
+<br />     <span class='subsectionToc'>2.1 <a href='#x1-80002.1' id='QQ2-1-8'>Theorem A: dense rows</a></span>
+<br />     <span class='subsectionToc'>2.2 <a href='#x1-90002.2' id='QQ2-1-9'>Theorem B: intercalates</a></span>
+<br />     <span class='subsectionToc'>2.3 <a href='#x1-100002.3' id='QQ2-1-10'>Theorem C: transfer to a tree</a></span>
+<br />     <span class='subsectionToc'>2.4 <a href='#x1-110002.4' id='QQ2-1-11'>Theorem D: the tree limit</a></span>
+<br />     <span class='subsectionToc'>2.5 <a href='#x1-120002.5' id='QQ2-1-12'>How the theorems combine</a></span>
+<br />    <span class='sectionToc'>3 <a href='#x1-130003' id='QQ2-1-13'>Explicit rate overview</a></span>
+<br />     <span class='subsectionToc'>3.1 <a href='#x1-140003.1' id='QQ2-1-14'>How the theorems combine</a></span>
+<br />     <span class='subsectionToc'>3.2 <a href='#x1-150003.2' id='QQ2-1-15'>What limits the rate</a></span>
+<br />    <span class='sectionToc'>4 <a href='#x1-160004' id='QQ2-1-16'>General Probabilistic Tools</a></span>
+   </div>
+<!-- l. 53 --><p class='indent'>   This paper will take the entropy-based perspective on Latin squares, redefining it as a collection of bijections <img alt='{σi}i∈[1,n]  ' class='math' src='main14x.svg' /> from
+<img alt='C  ' class='math' src='main15x.svg' /> to <img alt='S  ' class='math' src='main16x.svg' /> (finite sets, both of size <img alt='n  ' class='math' src='main17x.svg' />) such that <img alt='σi(x) ⁄= σj(x)  ' class='math' src='main18x.svg' /> for any <img alt='i,j ∈ [1,n]  ' class='math' src='main19x.svg' />, where each <img alt='σi  ' class='math' src='main20x.svg' /> represents the <img alt='i  ' class='math' src='main21x.svg' />th row as a
+bijection between the numbers <img alt='{1,...,n } ' class='math' src='main22x.svg' /> and the columns! Choosing an arbitrary Latin square <img alt='X  ' class='math' src='main23x.svg' /> uniformly at random gives
+that,
+</p>
+   <div class='math-display'>
+<img alt='              ∑n
+ln Ln = H(X ) =   H (σi|σ1,...,σi−1)
+              i=1
+' class='math-display' src='main24x.svg' /></div>
+<!-- l. 57 --><p class='indent'>   where <img alt='H(X )  ' class='math' src='main25x.svg' /> denotes the Shannon entropy of the random variable. Observe that <img alt='H(σn|σ1,...,σn−1) = 0  ' class='math' src='main26x.svg' /> since the last color
+is forced. The <img alt='H (σn−1|σ1,...,σn− 2)  ' class='math' src='main27x.svg' /> may be bounded by using that <img alt='Gn −1  ' class='math' src='main28x.svg' /> is a <img alt='2  ' class='math' src='main29x.svg' />-regular bipartite graph, thus it consists of at
+most <img alt='n∕2  ' class='math' src='main30x.svg' /> even cycles and consequently <img alt='ln 2n∕2 = n ln 2
+        2  ' class='math' src='main31x.svg' />.
+                                                                                                     
+                                                                                                     
+</p><!-- l. 59 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>1   </span> <a id='x1-20001'></a><img alt='O(nlnn)  ' class='math' src='main32x.svg' /> gap</h3>
+<!-- l. 61 --><p class='noindent'>This section will focus on the following proving the following result,
+</p>
+   <div class='newtheorem'>
+<!-- l. 62 --><p class='noindent'><span class='head'>
+<a id='x1-2001r1'></a>
+<span class='cmbx-10'>Theorem 1.</span>  </span> <span class='cmti-10'>Let</span> <img alt='Ln  ' class='math' src='main33x.svg' /> <span class='cmti-10'>denote the number of Latin squares of order</span> <img alt='n  ' class='math' src='main34x.svg' /><span class='cmti-10'>. For every integer</span> <img alt='n ≥ 1  ' class='math' src='main35x.svg' /><span class='cmti-10'>,</span>
+</p>
+   <div class='math-display'>
+<img alt=' 2          3                     2
+n (ln n− 2)+ 2 nlnn − n ≤  lnLn  ≤ n (lnn − 2) +153 nlnn +193 n.
+' class='math-display' src='main36x.svg' /></div>
+<!-- l. 69 --><p class='indent'>   <span class='cmti-10'>In particular,</span>
+</p>
+   <div class='math-display'>
+<img alt='        2
+ln Ln = n (lnn − 2)+ Θ(nlnn).
+' class='math-display' src='main37x.svg' /></div>
+   </div>
+<!-- l. 73 --><p class='indent'>
+The theorem is unconditional and has been formally verified in Lean 4. The constant <img alt='153  ' class='math' src='main38x.svg' /> is unoptimized, in fact it can be
+improved quite substantially with a number of different techniques, however since the next section is focused on showing that it
+may be optimized to <img alt='32 + o(1)  ' class='math' src='main39x.svg' /> I see no reason to overcomplicate the proof.
+</p><!-- l. 76 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>1.1   </span> <a id='x1-30001.1'></a>Constants</h4>
+<!-- l. 78 --><p class='noindent'>Throughout the proof many constants are used, this is a quick table reference to them. Let <img alt='B
+ k  ' class='math' src='main40x.svg' /> denote a <img alt='Bin(k,s)  ' class='math' src='main41x.svg' /> random
+variable. </p><div class='table'>
+                                                                                                     
+                                                                                                     
+<!-- l. 79 --><p class='indent'>   </p><figure class='float'>
+                                                                                                     
+                                                                                                     
+<div class='tabular'> <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-1-1' style='white-space:nowrap; text-align:left;'><img alt='e1 = 𝔼 [1+1Bd−1] ' class='math' src='main42x.svg' />         </td><td class='td11' id='TBL-2-1-2' style='white-space:nowrap; text-align:left;'><img alt='e2 = 𝔼 [2+B1d−2] ' class='math' src='main43x.svg' />        </td>
+</tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-2-1' style='white-space:nowrap; text-align:left;'><img alt='ℰ(s) = e21 +e2(1− e1)  ' class='math' src='main44x.svg' />           </td><td class='td11' id='TBL-2-2-2' style='white-space:nowrap; text-align:left;'><img alt='b(s) = ℰ1(s)  ' class='math' src='main45x.svg' />                               </td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-3-1' style='white-space:nowrap; text-align:left;'><img alt='β(s) = 𝔼 [ln(1 + Bd−1)]  ' class='math' src='main46x.svg' />          </td><td class='td11' id='TBL-2-3-2' style='white-space:nowrap; text-align:left;'><img alt='        [               ]
+κ(s) = 𝔼 (2+B---)12(3+B---)2
+             d−3     d−3 ' class='math' src='main47x.svg' /></td>
+</tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-4-1' style='white-space:nowrap; text-align:left;'><img alt='         [-------1-------]
+κ0(s) = 𝔼 (1+Bd−2)2(2+Bd−2)2 ' class='math' src='main48x.svg' /></td><td class='td11' id='TBL-2-4-2' style='white-space:nowrap; text-align:left;'><img alt='    ∫ 1
+τd = 0 (2β + lnℰ)ds  ' class='math' src='main49x.svg' />         </td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-5-1' style='white-space:nowrap; text-align:left;'><img alt='     ∫
+Ad =  10 b(1 − s)s2κ ds  ' class='math' src='main50x.svg' />        </td><td class='td11' id='TBL-2-5-2' style='white-space:nowrap; text-align:left;'><img alt='     ∫
+A0d = 10 b(1 − s)sκ0ds  ' class='math' src='main51x.svg' />       </td>
+</tr></table></div>
+                                                                                                     
+                                                                                                     
+   </figure>
+   </div>
+   <h4 class='subsectionHead'><span class='titlemark'>1.2   </span> <a id='x1-40001.2'></a>Overview</h4>
+<!-- l. 94 --><p class='noindent'>Let us define <img alt='Gi  ' class='math' src='main52x.svg' /> (a bipartite graph with <img alt='V(Gi) = C ∪ S  ' class='math' src='main53x.svg' />) as the <span class='cmti-10'>available option graph </span>after <img alt='i  ' class='math' src='main54x.svg' /> steps, or more formally
+<img alt='Gi = σi+1 ∪ ...∪ σn  ' class='math' src='main55x.svg' />, where one interprets each <img alt='σj  ' class='math' src='main56x.svg' /> as a perfect matching from <img alt='C  ' class='math' src='main57x.svg' /> to <img alt='S  ' class='math' src='main58x.svg' />.
+</p><!-- l. 96 --><p class='indent'>   The idea of counting the number of matchings through the following two quantities, </p>
+     <ul class='itemize1'>
+     <li class='itemize'><img alt='Q0(G,σ )  ' class='math' src='main59x.svg' /> - The number of pairs <img alt='(u,w′)  ' class='math' src='main60x.svg' /> such that <img alt='σ−1(w′) ∼ σ(u)  ' class='math' src='main61x.svg' />.
+     </li>
+     <li class='itemize'><img alt='Q (G, σ)  ' class='math' src='main62x.svg' /> - The number of triples <img alt='(u,w,w ′)  ' class='math' src='main63x.svg' /> such that <img alt='w, w′ ⁄= σ(u)  ' class='math' src='main64x.svg' /> and <img alt='σ−1(w′) ∼ w  ' class='math' src='main65x.svg' />.</li></ul>
+<div class='center'>
+<!-- l. 102 --><p class='noindent'>
+</p><!-- l. 102 --><img class='article-fig' src='fig1.svg' alt='Figure 1' /></div>
+   <div class='newtheorem'>
+<!-- l. 104 --><p class='noindent'><span class='head'>
+<a id='x1-4001r1'></a>
+<span class='cmbx-10'>Proposition 1 </span>(Row Bound)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>Let</span> <img alt='(P,G, σ)  ' class='math' src='main66x.svg' /> <span class='cmti-10'>be jointly distributed, with</span> <img alt='G  ' class='math' src='main67x.svg' /> <span class='cmti-10'>a function of</span> <img alt='P  ' class='math' src='main68x.svg' /><span class='cmti-10'>, where</span> <img alt='G  ' class='math' src='main69x.svg' /> <span class='cmti-10'>is a</span> <img alt='d  ' class='math' src='main70x.svg' /><span class='cmti-10'>-regular
+</span><span class='cmti-10'>bipartite graph on</span> <img alt='C ∪S  ' class='math' src='main71x.svg' /><span class='cmti-10'>,</span> <img alt='d ≥ 3  ' class='math' src='main72x.svg' /><span class='cmti-10'>, and</span> <img alt='σ  ' class='math' src='main73x.svg' /> <span class='cmti-10'>is a perfect matching of</span> <img alt='G  ' class='math' src='main74x.svg' /><span class='cmti-10'>. Then</span>
+</p>
+   <div class='math-display'>
+<img alt='                                0   0
+H (σ | P ) ≤ nτd + Ad 𝔼Q (G,σ)+ A d𝔼Q (G, σ).
+' class='math-display' src='main75x.svg' /></div>
+   </div>
+<!-- l. 109 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 111 --><p class='noindent'><span class='head'>
+<a id='x1-4002r2'></a>
+<span class='cmbx-10'>Proposition 2 </span>(Exchangeability)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>Let</span> <img alt='X = (σ1,...,σn)  ' class='math' src='main76x.svg' /> <span class='cmti-10'>be a uniformly random Latin square. For the row</span> <img alt='i  ' class='math' src='main77x.svg' /><span class='cmti-10'>, with</span>
+<img alt='d = n− i+ 1  ' class='math' src='main78x.svg' /><span class='cmti-10'>,</span>
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='𝔼 Q(Gi−1,σi) ≤ d3 + d2.
+' class='math-display' src='main79x.svg' /></div>
+<!-- l. 114 --><p class='indent'>   <span class='cmti-10'>Moreover</span> <img alt='Q0 (G,σ) ≤ n (d − 1)  ' class='math' src='main80x.svg' /> <span class='cmti-10'>for every</span> <img alt='d  ' class='math' src='main81x.svg' /><span class='cmti-10'>-regular</span> <img alt='G  ' class='math' src='main82x.svg' /> <span class='cmti-10'>and perfect matching</span> <img alt='σ  ' class='math' src='main83x.svg' /> <span class='cmti-10'>of</span> <img alt='G  ' class='math' src='main84x.svg' /><span class='cmti-10'>.</span>
+</p>
+   </div>
+<!-- l. 115 --><p class='indent'>
+</p><!-- l. 117 --><p class='indent'>   Thus, letting <img alt='Hd =  H(σi | σ1,...,σi−1)  ' class='math' src='main85x.svg' /> (where <img alt='d = n− i+ 1  ' class='math' src='main86x.svg' />) the main inequality used in this section is,
+</p>
+   <div class='math-display'>
+<img alt='|---------------------------------------------------|
+|Hd ≤ n (lnd − 1)+(K ∗+ K ∗)n+  lnd +O (n-ln-d)+ O(1) |
+|     ◟---◝◜--◞  ◟--0-◝◜-1-d◞  f◟ro◝m◜◞Q      d2          |
+|      main term  from τd and Q0                      |
+----------------------------------------------------
+' class='math-display' src='main87x.svg' /></div>
+   <div class='newtheorem'>
+<!-- l. 126 --><p class='noindent'><span class='head'>
+<a id='x1-4003r1'></a>
+<span class='cmbx-10'>Lemma 1.</span>  </span> <span class='cmti-10'>The following inequalities on the coefficients hold,</span>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-4005x1'><span class='cmti-10'>For</span> <img alt='d ≥ 3  ' class='math' src='main88x.svg' /><span class='cmti-10'>:</span> <img alt='               ∗
+τd ≤ ln d− 1+ K-0 + O( 1-)
+              d      d2  ' class='math' src='main89x.svg' /><span class='cmti-10'>, where</span> <img alt='K ∗= ln2π+ J
+ 0  ' class='math' src='main90x.svg' /><span class='cmti-10'>.</span>
+     </li>
+<li class='enumerate' id='x1-4007x2'><span class='cmti-10'>For</span> <img alt='d ≥ 3  ' class='math' src='main91x.svg' /><span class='cmti-10'>:</span> <img alt='     3   2
+Ad (d + d ) ≤ lnd+ O (1)  ' class='math' src='main92x.svg' /> <span class='cmti-10'>and</span> <img alt=' 0   K-∗1     ln-d
+Ad ≤ d2 + O (d3 )  ' class='math' src='main93x.svg' /><span class='cmti-10'>.</span></li></ol>
+   </div>
+<!-- l. 134 --><p class='indent'>
+This constant inequality (<span class='cmti-10'>Lemma </span><a href='#x1-4003r1'><span class='cmti-10'>1</span><!-- tex4ht:ref: lem:term-ineq  --></a>) is nothing particularly interesting and for the exact proof refer to the <span class='cmbx-10'>AI generated </span>writeup
+in the accompanying files.
+</p><!-- l. 137 --><p class='indent'>   These inequalities together produce a tighter gap, </p><table class='multline-star'><tr><td><img alt='       ∑n                                                         ∑
+lnLn =    H (σi|σ1,...,σi− 1) ≤ H(σn|σ1,...,σn−1)+ H (σn− 1|σ1,...,σn−2)+    (nτd+ Ad𝔼Q (G, σ)+ A0d𝔼Q0 (G,σ))
+       i=1                                                         d≥3
+                    n-     ∑              nK0∗    (-n)       3   2    0
+                  ≤ 2 ln 2+    (n(lnd − 1) + d  + O  d2  + Ad(d + d )+ Ad n(d − 1))
+                           d≥3                ∗           ∗    (     )
+                   ≤ n-ln2+ ∑  (n(ln d− 1)+ nK-0 +lnd + nK-1+ O   nlnd- + O (1))
+                     2      d≥3              d          d         d2
+                     n                   1
+                   = --ln2+ n2(lnn − 2) +-nlnn + K∗0n ln n+ lnn!+ K ∗1nlnn + O(n)
+                      2                  2                |------------(-----------)-------------|
+                                                        = n2(lnn − 2) +  3 + K∗ + K∗  nlnn + O(n) |
+                                                          --------------2----0----1--------------|  ' src='main94x.svg' /></td></tr></table>where it was
+used that <p><img alt='ln n! = n lnn − n+ 12 ln n+ O (1)  ' class='math' src='main95x.svg' /></p> (Stirling), so that <p><img alt='∑
+  d≥3 n(lnd − 1) = nlnn!− n2 + O(n) = n2(lnn − 2) + 12nlnn + O(n)  ' class='math' src='main96x.svg' /></p>
+and <p><img alt='∑    lnd = ln n!+ O(1) = n ln n+ O (n)
+  d≥3  ' class='math' src='main97x.svg' /></p>; that <p><img alt='∑n   1 = ln n+ O (1)
+  d=1d  ' class='math' src='main98x.svg' /></p>; and that <p><img alt='∑    ln2d&lt; ∞
+  d≥1 d ' class='math' src='main99x.svg' /></p>. The first two terms are
+bounded by <p><img alt='0+ n ln 2
+   2  ' class='math' src='main100x.svg' /></p>, as shown at the start.
+<!-- l. 151 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>1.3   </span> <a id='x1-50001.3'></a>Row Bound</h4>
+<!-- l. 153 --><p class='noindent'>Let <img alt='t  ' class='math' src='main101x.svg' /> be some ordering then <img alt='                    ∑
+H (σ|P) = H (σ|P, t) =  u∈C H (σ(u )|P,t,(σ(c))tc&lt;tu)  ' class='math' src='main102x.svg' /> and let <img alt='U  = {c : tc ≥ tu} ' class='math' src='main103x.svg' />. The idea is to
+<span class='cmti-10'>select a value </span>based on its <span class='cmti-10'>popularity among other still searching columns</span>, this is done by taking the probability distribution
+<img alt='q(w) = (1∕Mw )∕Z  ' class='math' src='main104x.svg' /> where <img alt='Mw = |N(w )∩ U| ' class='math' src='main105x.svg' /> and <img alt='    ∑
+Z =   w∈A 1∕Mw  ' class='math' src='main106x.svg' /> (where <img alt='A  ' class='math' src='main107x.svg' /> is the set of available values) is a normalization
+constant. By Gibb’s inequality (let <img alt='p(w) = ℙ(σ(u) = w |P,t)  ' class='math' src='main108x.svg' />),
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt=' ∑                         ∑                    [∑   (            )]
+    H (σ(u)|P,t,(σ(c))tc&lt;tu) ≤    𝔼p[− lnq(σ(u))] = 𝔼p    lnM σ(u) + lnZ
+u∈C                       u∈C                    u∈C
+' class='math-display' src='main109x.svg' /><a id='x1-5001r1'></a></div>
+   </td><td class='equation-label'>(1)</td></tr></table>
+<!-- l. 156 --><p class='nopar'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 158 --><p class='noindent'><span class='head'>
+<a id='x1-5002r2'></a>
+<span class='cmbx-10'>Lemma 2.</span>  </span><span class='cmti-10'>Let us fix</span> <img alt='G  ' class='math' src='main110x.svg' /><span class='cmti-10'>,</span> <img alt='σ  ' class='math' src='main111x.svg' /> <span class='cmti-10'>and</span> <img alt='u  ' class='math' src='main112x.svg' /><span class='cmti-10'>, then</span> <img alt='𝔼Z = 1  ' class='math' src='main113x.svg' /> <span class='cmti-10'>(where</span> <img alt='t  ' class='math' src='main114x.svg' /> <span class='cmti-10'>is the only random variable).</span>
+</p>
+   </div>
+<!-- l. 160 --><p class='indent'>
+</p>
+                                                                                                     
+                                                                                                     
+<div class='center'>
+<!-- l. 161 --><p class='noindent'>
+</p><!-- l. 161 --><img class='article-fig' src='fig2.svg' alt='Figure 2' /></div>
+   <div class='proof'>
+<!-- l. 163 --><p class='indent'>   <span class='head'>
+<span class='cmti-10'>Proof.</span> </span>Let <img alt='σ(u) = w0  ' class='math' src='main115x.svg' />. Observe that one may write <img alt='Z  ' class='math' src='main116x.svg' /> in terms of indicator functions as <img alt='    -1--  ∑     ξσ−1(w)
+Z = Mw0 +   w∈W   Mw  ' class='math' src='main117x.svg' />
+where <img alt='W = N (u)∖{σ (u)} ' class='math' src='main118x.svg' /> and <img alt='ξa = 1[a ∈ U]  ' class='math' src='main119x.svg' />. A similar rewrite may be done with <img alt='Mw  ' class='math' src='main120x.svg' />,
+</p>
+   <div class='math-display'>
+<img alt='                   ∑              ∑
+Mw  = |N (w)∩ U | =      ξx = 1+          ξx
+                  x∈N(w)       x∈N(w)∖{u}
+' class='math-display' src='main121x.svg' /></div>
+<!-- l. 167 --><p class='indent'>   Thus, <img alt='Mw  ' class='math' src='main122x.svg' /> is the sum a constant and <img alt='d− 1  ' class='math' src='main123x.svg' /> i.i.d. Bernoulli random variables and thus,
+</p>
+   <div class='math-display'>
+<img alt=' [ξπ(w)]    1    [Mw − 1]     1  (     [  1 ])     1  (     [    1    ])    1− e1
+𝔼 -M--- =  d−-1𝔼  --M---- = d-−-1 1 − 𝔼  M---  = d−-1- 1 − 𝔼 1-+-B----   =  d−-1--
+     w               w                    w                       d−1,s
+' class='math-display' src='main124x.svg' /></div>
+<!-- l. 171 --><p class='indent'>   where <img alt='     [       ]
+e1 = 𝔼 ---1---
+       1+Bd−1,s ' class='math' src='main125x.svg' /> (<img alt='s  ' class='math' src='main126x.svg' /> is the probability that <img alt='ξw  ' class='math' src='main127x.svg' /> is <img alt='1  ' class='math' src='main128x.svg' />). Thus,
+</p>
+   <div class='math-display'>
+<img alt='𝔼Z = e  + |W |⋅ 1-−-e1-= e + (1− e ) = 1
+      1        d− 1    1       1
+' class='math-display' src='main129x.svg' /></div>
+<!-- l. 175 --><p class='indent'>   where <img alt='1∕Mw0   ' class='math' src='main130x.svg' /> per definition has an expectation of <img alt='e1  ' class='math' src='main131x.svg' />.                                                                               □
+</p>
+   </div>
+<!-- l. 178 --><p class='indent'>   Let us fix <img alt='G  ' class='math' src='main132x.svg' />, <img alt='σ  ' class='math' src='main133x.svg' /> and <img alt='u  ' class='math' src='main134x.svg' />, then since <img alt='ln z ≤ lny + z∕y − 1  ' class='math' src='main135x.svg' /> (because <img alt='x ≥ lnx+ 1  ' class='math' src='main136x.svg' />) a bound on <img alt='𝔼lnZ  ' class='math' src='main137x.svg' /> may be obtained with
+<img alt='y = N∕b(s)  ' class='math' src='main138x.svg' /> (where <img alt='N = |A | ' class='math' src='main139x.svg' />),
+</p>
+   <table class='equation'><tr><td>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='          [      ]    [      ]                          [   ]
+𝔼 [lnZ ] ≤ 𝔼 ln-N- + 𝔼  Z-⋅b(s)- − 1 = 𝔼[ln N]− lnb(s)+ b(s)𝔼 Z- − 1
+             b(s)        N                                N
+' class='math-display' src='main140x.svg' /><a id='x1-5003r2'></a></div>
+   </td><td class='equation-label'>(2)</td></tr></table>
+<!-- l. 181 --><p class='nopar'>
+Observe that <img alt='         [                   ]
+𝔼[Z-] = 𝔼 --1--+ ∑w ∈W  ξσ−1(w)-
+  N       NMw0          NMw ' class='math' src='main141x.svg' />. Let us bound the terms independently,
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-5005x1'>
+     <!-- l. 184 --><p class='noindent'>Let <img alt='X  = 1-
+     N  ' class='math' src='main142x.svg' /> and <img alt='Y = --1-
+    Mw0   ' class='math' src='main143x.svg' /> then by the <span class='cmti-10'>Covariance Bound </span>(<span class='cmti-10'>Proposition </span><a href='#x1-16001r5'><span class='cmti-10'>5</span><!-- tex4ht:ref: lem:cov  --></a>),
+     </p>
+<div class='math-display'>
+<img alt='  [  1   ]               [ 1 ] [  1 ]
+𝔼  N-M--- = Cov(X, Y)+ 𝔼  N- 𝔼  M---  ≤ c0s(1− s)κ0(s)+ e21
+      w0                          w0
+' class='math-display' src='main144x.svg' /></div>
+     </li>
+<li class='enumerate' id='x1-5007x2'>
+     <!-- l. 188 --><p class='noindent'>The other terms are bounded similarly using the <span class='cmti-10'>Covariance Bound </span>(<span class='cmti-10'>Proposition </span><a href='#x1-16001r5'><span class='cmti-10'>5</span><!-- tex4ht:ref: lem:cov  --></a>),
+     </p>
+<div class='math-display'>
+<img alt='  [ξσ−1(w )]     [   1             ]
+𝔼  -N-M--  = s𝔼  NM---| ξσ−1(w ) = 1 ≤ se22 + cws2(1− s)κ
+       w            w
+' class='math-display' src='main145x.svg' /></div>
+     </li></ol>
+<!-- l. 193 --><p class='noindent'>Thus, (using <img alt='e21 + |W |se22 = e21 + (d− 1)se22 = e21 + e2(1 − e1) = ℰ ' class='math' src='main146x.svg' />)
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='  [  ]
+𝔼  Z- ≤ (c s(1 − s)κ  + e2)+  ∑  (se2+ c s2(1 − s)κ) = ℰ + (1− s)(cκ + ∑   c κ) = ℰ + s(1 − s)(c κ + Q sκ)
+   N      0       0   1   w∈W    2   w                      0 0   w∈W  w                0 0   A
+' class='math-display' src='main147x.svg' /></div>
+<!-- l. 197 --><p class='indent'>   The value of <img alt='𝔼[ln N ]  ' class='math' src='main148x.svg' /> in <span class='cmti-10'>Equation </span><a href='#x1-5003r2'><span class='cmti-10'>2</span><!-- tex4ht:ref: decomp_exp  --></a> is simply <img alt='β(s)  ' class='math' src='main149x.svg' /> (since <img alt='N  ' class='math' src='main150x.svg' /> is the sum of Bernoulli variables) and thus,
+</p>
+   <div class='math-display'>
+<img alt='                                     2
+𝔼 [lnZ] ≤ β(s) +lnℰ + b(1 − s)(c0sκ0 + Qus κ)
+' class='math-display' src='main151x.svg' /></div>
+<!-- l. 201 --><p class='indent'>   Thus, looking back at <span class='cmti-10'>Equation </span><a href='#x1-5001r1'><span class='cmti-10'>1</span><!-- tex4ht:ref: gibbs-ineq  --></a> one is left with the task of integration over <img alt='s  ' class='math' src='main152x.svg' /> and taking the expectation.
+</p><!-- l. 203 --><p class='indent'>   Recall that everything above was computed for fixed <img alt='G  ' class='math' src='main153x.svg' />, <img alt='σ  ' class='math' src='main154x.svg' />, <img alt='u  ' class='math' src='main155x.svg' /> and conditionally on <img alt='tu = 1− s  ' class='math' src='main156x.svg' />, so that the indicators <img alt='     ξx  ' class='math' src='main157x.svg' />,
+<img alt='x ⁄= u  ' class='math' src='main158x.svg' />, are i.i.d. Bernoulli<img alt='(s)  ' class='math' src='main159x.svg' />. Since <img alt='Mw  = 1+ ∑           ξx
+  0        x∈N(w0)∖{u}  ' class='math' src='main160x.svg' /> has the same distribution as <img alt='N  ' class='math' src='main161x.svg' />, we have <img alt='𝔼[ln M σ(u)] = β(s)  ' class='math' src='main162x.svg' />
+as well, and therefore
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='𝔼 [lnM σ(u) +lnZ | tu = 1− s] ≤ 2β(s)+ ln ℰ(s) +b(s)(1 − s)(c0(u)sκ0(s) + Qus2κ(s)).
+' class='math-display' src='main163x.svg' /><a id='x1-5008r3'></a></div>
+   </td><td class='equation-label'>(3)</td></tr></table>
+<!-- l. 210 --><p class='nopar'>
+The time <img alt='t
+u  ' class='math' src='main164x.svg' /> is uniform on <img alt='[0,1]  ' class='math' src='main165x.svg' />, hence so is <img alt='s  ' class='math' src='main166x.svg' />, and integrating (<a href='#x1-5008r3'>3<!-- tex4ht:ref: per-column  --></a>) over <img alt='s  ' class='math' src='main167x.svg' /> gives
+</p>
+   <div class='math-display'>
+<img alt='                  ∫                  ∫                     ∫
+                    1                  1        2            1                            0
+𝔼t[lnM σ(u) + ln Z] ≤ 0 (2β + lnℰ)ds+ Qu 0 b(1 − s)s κ ds+ c0(u) 0 b (1 − s)s κ0ds = τd +Ad Qu + Ad c0(u),
+' class='math-display' src='main168x.svg' /></div>
+<!-- l. 220 --><p class='indent'>   Now sum over <img alt='u ∈ C  ' class='math' src='main169x.svg' />. By definition <img alt='cw = |{w ′ ∈ W ∖ {w } : σ −1(w ′) ∼ w}| ' class='math' src='main170x.svg' /> and <img alt='c0(u) = |{w ′ ∈ W : σ− 1(w ′) ∼ σ (u)}| ' class='math' src='main171x.svg' />,
+so
+                                                                                                     
+                                                                                                     
+</p>
+   <div class='math-display'>
+<img alt='∑        ∑   ∑                  ∑
+    Qu =        cw = Q(G,σ ),       c0(u) = Q0 (G, σ),
+u∈C      u∈Cw∈W                 u∈C
+' class='math-display' src='main172x.svg' /></div>
+<!-- l. 227 --><p class='indent'>   where <img alt='Q(G,σ)  ' class='math' src='main173x.svg' /> is the number of triples <img alt='    ′
+(u,w ,w)  ' class='math' src='main174x.svg' /> with <img alt='  ′
+w ,w ∈ N (u) ∖{σ(u)} ' class='math' src='main175x.svg' />, <img alt='     ′
+w ⁄= w ' class='math' src='main176x.svg' />, <img alt='  −1  ′
+σ   (w ) ∼ w  ' class='math' src='main177x.svg' />, and
+<img alt='  0
+Q  (G, σ)  ' class='math' src='main178x.svg' /> is the number of pairs <img alt='    ′
+(u,w )  ' class='math' src='main179x.svg' /> with <img alt='  ′
+w  ∈ N(u)∖ {σ(u)} ' class='math' src='main180x.svg' />, <img alt=' −1  ′
+σ  (w ) ∼ σ(u)  ' class='math' src='main181x.svg' />. Hence, for fixed <img alt='G  ' class='math' src='main182x.svg' /> and
+<img alt='σ  ' class='math' src='main183x.svg' />,
+</p>
+   <div class='math-display'>
+<img alt='   [∑                ]
+𝔼t     (lnM σ(u) + ln Z) ≤ n τd + Ad Q(G,σ) +A0dQ0(G, σ).
+    u∈C
+' class='math-display' src='main184x.svg' /></div>
+<!-- l. 235 --><p class='indent'>   Finally take the expectation over <img alt='(G,σ )  ' class='math' src='main185x.svg' /> in (<a href='#x1-5001r1'>1<!-- tex4ht:ref: gibbs-ineq  --></a>) to obtain <span class='cmti-10'>Proposition </span><a href='#x1-4001r1'><span class='cmti-10'>1</span><!-- tex4ht:ref: prop:row  --></a>!
+</p><!-- l. 237 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>1.4   </span> <a id='x1-60001.4'></a>Exchangeability</h4>
+<!-- l. 239 --><p class='noindent'>Let us split <span class='cmti-10'>Proposition </span><a href='#x1-4002r2'><span class='cmti-10'>2</span><!-- tex4ht:ref: lem:exch  --></a> into two parts,
+</p>
+   <div class='newtheorem'>
+<!-- l. 240 --><p class='noindent'><span class='head'>
+<a id='x1-6001r3'></a>
+<span class='cmbx-10'>Lemma 3.</span>  </span> <img alt='Q0 (G, σ) ≤ n(d − 1)  ' class='math' src='main186x.svg' />
+</p>
+   </div>
+<!-- l. 242 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 244 --><p class='indent'>   <span class='head'>
+<span class='cmti-10'>Proof.</span> </span>Since for <img alt='u ∈ C  ' class='math' src='main187x.svg' /> there are no more than <img alt='d− 1  ' class='math' src='main188x.svg' /> values <img alt='w ′ ∈ S  ' class='math' src='main189x.svg' /> with <img alt='w ′ ⁄= σ(u)  ' class='math' src='main190x.svg' />, thus giving the trivial bound of
+<img alt='n(d − 1)  ' class='math' src='main191x.svg' />!                                                                                                                                               □
+</p>
+   </div>
+   <div class='newtheorem'>
+<!-- l. 246 --><p class='noindent'><span class='head'>
+<a id='x1-6002r4'></a>
+                                                                                                     
+                                                                                                     
+<span class='cmbx-10'>Lemma 4.</span>  </span> <img alt='𝔼Q (Gi−1,σi) ≤ d3 + d2   ' class='math' src='main192x.svg' /> <span class='cmti-10'>(over the random Latin square</span> <img alt='X  ' class='math' src='main193x.svg' /><span class='cmti-10'>), where</span> <img alt='d = n − i +1  ' class='math' src='main194x.svg' />
+</p>
+   </div>
+<!-- l. 248 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 250 --><p class='indent'>   <span class='head'>
+<span class='cmti-10'>Proof.</span> </span>Let a row be <span class='cmti-10'>late </span>if it comes after <img alt='i  ' class='math' src='main195x.svg' />. Write <img alt='G = Gi−1  ' class='math' src='main196x.svg' /> and <img alt='σ = σi  ' class='math' src='main197x.svg' />. Then, there are two options either all the
+edges <img alt='(y,w)  ' class='math' src='main198x.svg' />, <img alt='(u,w )  ' class='math' src='main199x.svg' /> and <img alt='    ′
+(u,w )  ' class='math' src='main200x.svg' /> are in different matchings, or <img alt='    ′
+(u,w )  ' class='math' src='main201x.svg' /> and <img alt='(y,w)  ' class='math' src='main202x.svg' /> are in the same matching.
+</p>
+<div class='center'>
+<!-- l. 252 --><p class='noindent'>
+</p><!-- l. 252 --><img class='article-fig' src='fig3.svg' alt='Figure 3' /></div>
+<!-- l. 254 --><p class='indent'>   Since <img alt='X  ' class='math' src='main203x.svg' /> doesn’t depend on the order, <img alt='X  ' class='math' src='main204x.svg' /> can be generated by first choosing the unordered set <img alt='𝒟 ' class='math' src='main205x.svg' /> of its <img alt='n  ' class='math' src='main206x.svg' /> rows and then
+putting them in a uniformly random order. For a row <img alt='M ∈ 𝒟 ' class='math' src='main207x.svg' /> and <img alt='j  ' class='math' src='main208x.svg' /> distinct rows <img alt='R1,...,Rj ∈ 𝒟 ∖ {M } ' class='math' src='main209x.svg' />,
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='                                1  d− 1  d − 2   d− j   1  d j
+Pr[σi = M and R1,...,Rj are late] = n-⋅n−-1-⋅n-−-2 ⋅⋅⋅n−-j-≤ n-(n) :
+' class='math-display' src='main210x.svg' /><a id='x1-6003r4'></a></div>
+   </td><td class='equation-label'>(4)</td></tr></table>
+<!-- l. 260 --><p class='nopar'>
+The inequality holds because <img alt='dn−−ll ≤ dn  ' class='math' src='main211x.svg' /> for <img alt='d ≤ n  ' class='math' src='main212x.svg' />. Observe,
+</p>
+   <div class='math-display'>
+<img alt='            ∑
+𝔼[Q | 𝒟 ] =      Pr[σi = M and the rows of e1,e2,e3 are late]
+          (M,y,u,w)
+' class='math-display' src='main213x.svg' /></div>
+<!-- l. 268 --><p class='indent'>   So it remains to bound the probability of each configuration by (<a href='#x1-6003r4'>4<!-- tex4ht:ref: eq:late  --></a>), and to count the configurations.
+</p><!-- l. 271 --><p class='indent'>   <span class='cmti-10'>Type (a):</span> <img alt='e1,e2,e3   ' class='math' src='main214x.svg' /> <span class='cmti-10'>lie in three distinct rows. </span>These three rows must all be late, so by (<a href='#x1-6003r4'>4<!-- tex4ht:ref: eq:late  --></a>) with <img alt='j = 3  ' class='math' src='main215x.svg' /> each such configuration
+has probability at most <img alt='1 d 3
+n(n)  ' class='math' src='main216x.svg' />. There are at most <img alt='  4
+n  ' class='math' src='main217x.svg' /> configurations in total (<img alt='n  ' class='math' src='main218x.svg' /> choices for each of <img alt='M, y,u,w  ' class='math' src='main219x.svg' />), so type (a)
+contributes at most
+                                                                                                     
+                                                                                                     
+</p>
+   <div class='math-display'>
+<img alt='n4 ⋅ 1(d-)3 = d3.
+    n n
+' class='math-display' src='main220x.svg' /></div>
+<!-- l. 279 --><p class='indent'>   <span class='cmti-10'>Type (b):</span> <img alt='e1   ' class='math' src='main221x.svg' /> <span class='cmti-10'>and</span> <img alt='e2   ' class='math' src='main222x.svg' /> <span class='cmti-10'>lie in the same row</span> <img alt='R  ' class='math' src='main223x.svg' /><span class='cmti-10'>. </span>Now only two distinct rows must be late (<img alt='R  ' class='math' src='main224x.svg' /> and the row of <img alt='e3  ' class='math' src='main225x.svg' />), so by
+(<a href='#x1-6003r4'>4<!-- tex4ht:ref: eq:late  --></a>) with <img alt='j = 2  ' class='math' src='main226x.svg' /> each such configuration has probability at most <img alt='1(d)2
+n n  ' class='math' src='main227x.svg' />, which is larger than in type (a). There
+are at most <img alt='n3  ' class='math' src='main228x.svg' /> (since one needs to only fix <img alt='M  ' class='math' src='main229x.svg' />, <img alt='y  ' class='math' src='main230x.svg' /> and <img alt='u  ' class='math' src='main231x.svg' />) configurations of type (b), and they contribute at
+most
+</p>
+   <div class='math-display'>
+<img alt=' 3  1-d-2    2
+n  ⋅n(n ) = d .
+' class='math-display' src='main232x.svg' /></div>
+<!-- l. 288 --><p class='indent'>   Adding the two contributions, <img alt='          3   2
+𝔼[Q | 𝒟] ≤ d +d  ' class='math' src='main233x.svg' /> for every <img alt='𝒟 ' class='math' src='main234x.svg' />, and averaging over <img alt='𝒟 ' class='math' src='main235x.svg' /> gives the claim.
+                                                                                                    □
+</p>
+   </div>
+<!-- l. 292 --><p class='indent'>   Thus <span class='cmti-10'>Lemma </span><a href='#x1-6001r3'><span class='cmti-10'>3</span><!-- tex4ht:ref: q0-triv-bound  --></a> and <span class='cmti-10'>Lemma </span><a href='#x1-6002r4'><span class='cmti-10'>4</span><!-- tex4ht:ref: q-bound  --></a> give <span class='cmti-10'>Proposition </span><a href='#x1-4002r2'><span class='cmti-10'>2</span><!-- tex4ht:ref: lem:exch  --></a>!
+</p><!-- l. 294 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2   </span> <a id='x1-70002'></a><img alt='o(n ln n)  ' class='math' src='main236x.svg' /> gap overview</h3>
+<!-- l. 296 --><p class='noindent'>This section is an overview of the proof of
+</p>
+   <div class='newtheorem'>
+<!-- l. 297 --><p class='noindent'><span class='head'>
+<a id='x1-7001r2'></a>
+<span class='cmbx-10'>Theorem 2.</span>  </span>
+</p>
+   <div class='math-display'>
+<img alt='ln Ln = n2(lnn − 2)+ (3+ o(1))nlnn.
+                    2
+' class='math-display' src='main237x.svg' /></div>
+                                                                                                     
+                                                                                                     
+   </div>
+<!-- l. 301 --><p class='indent'>
+The theorem has been formally verified in Lean 4 with no hypothesis (theorem <span class='cmtt-10'>mainStatement</span>, for the count <span class='cmtt-10'>Erdos725.L n n </span>of
+the library <span class='cmtt-10'>formal-conjectures</span>). The full written proof is in <span class='cite'>[<a href='#Xmain'>1</a>]</span>; here only the key theorems are stated, with a few words on why
+each holds, followed by the calculation that combines them.
+</p><!-- l. 308 --><p class='indent'>   The lower bound <img alt='lnLn ≥ n2(ln n− 2)+ 3n ln n− n
+                   2  ' class='math' src='main238x.svg' /> follows from the permanent inequality of Gurvits <span class='cite'>[<a href='#XLS'>10</a>]</span> applied row by row.
+So everything is about the upper bound. The bound used in the previous section was,
+</p>
+   <div class='math-display'>
+<img alt='Hd ≤ n(lnd− 1) +κ n-+ ln d+ ...,
+                  d
+' class='math-display' src='main239x.svg' /></div>
+<!-- l. 314 --><p class='indent'>   and its three terms sum to <img alt='1
+2n lnn  ' class='math' src='main240x.svg' />, <img alt='κn ln n  ' class='math' src='main241x.svg' /> and <img alt='nlnn  ' class='math' src='main242x.svg' />. To reach <img alt='3
+2  ' class='math' src='main243x.svg' /> two things must be improved: the term <img alt='ln d  ' class='math' src='main244x.svg' /> must
+become <img alt='      1
+lnd − 2 lnn  ' class='math' src='main245x.svg' /> on most rows, and the constant <img alt='κ  ' class='math' src='main246x.svg' /> must be brought down to <img alt='1
+2  ' class='math' src='main247x.svg' />. The first is done by Theorem A below,
+the second by Theorems B, C and D:
+</p>
+   <div class='math-display'>
+<img alt='A◟:-den◝se◜-rows◞    B◟: intercalates-=⇒-◝C◜:-transfer-to-a-tree◞   D◟:-tre◝e◜ limit◞
+ln d→lnd− 12lnn           κ→ κψ for any local rule ψ        infψκψ≤ 12
+' class='math-display' src='main248x.svg' /></div>
+<!-- l. 326 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.1   </span> <a id='x1-80002.1'></a>Theorem A: dense rows</h4>
+<!-- l. 328 --><p class='noindent'>For rows with <img alt='d ≥ ηn  ' class='math' src='main249x.svg' /> a different predictor is used (guess <img alt='w  ' class='math' src='main250x.svg' /> with probability proportional to <img alt='N ∕|U| ' class='math' src='main251x.svg' /> instead of
+<img alt='1∕Mw  ' class='math' src='main252x.svg' />).
+</p>
+   <div class='newtheorem'>
+<!-- l. 331 --><p class='noindent'><span class='head'>
+<a id='x1-8001r3'></a>
+<span class='cmbx-10'>Proposition 3 </span>(Theorem A, dense row bound)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>For a uniformly random Latin square and</span> <img alt='4 ≤ d ≤ n  ' class='math' src='main253x.svg' /><span class='cmti-10'>,</span>
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='Hd ≤ n(ln d− 1)+ lnd− 1 ln n+ 29 n.
+                     2         d
+' class='math-display' src='main254x.svg' /></div>
+   </div>
+<!-- l. 336 --><p class='indent'>
+The constant <img alt='29  ' class='math' src='main255x.svg' /> of <img alt='nd  ' class='math' src='main256x.svg' /> is far worse than in Proposition <a href='#x1-4001r1'>1<!-- tex4ht:ref: prop:row  --></a>, which is why this bound is only used for <img alt='d &gt; ηn  ' class='math' src='main257x.svg' />, where
+<img alt='∑
+  nd = Oη(n)  ' class='math' src='main258x.svg' />.
+</p><!-- l. 340 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.2   </span> <a id='x1-90002.2'></a>Theorem B: intercalates</h4>
+<!-- l. 342 --><p class='noindent'>An <span class='cmti-10'>intercalate </span>of a Latin square is a <img alt='2× 2  ' class='math' src='main259x.svg' /> Latin subsquare, i.e. two rows and two columns whose four cells contain only two
+symbols. Let <img alt='I(X )  ' class='math' src='main260x.svg' /> be their number. In Section 1 the quantity <img alt='Q0  ' class='math' src='main261x.svg' /> was bounded trivially by <img alt='n(d− 1)  ' class='math' src='main262x.svg' />. In fact
+<img alt='𝔼 Q0 ≤ d2 + 4d2 𝔼 I(X)
+           n  ' class='math' src='main263x.svg' /> by the argument of Lemma <a href='#x1-6002r4'>4<!-- tex4ht:ref: q-bound  --></a>, where the second term comes from the configurations in which the two late
+edges lie in the same row. The same configurations appear in every pattern count of Theorem C, so a bound on <img alt='𝔼 I(X)  ' class='math' src='main264x.svg' /> is
+needed.
+</p>
+   <div class='newtheorem'>
+<!-- l. 350 --><p class='noindent'><span class='head'>
+<a id='x1-9001r3'></a>
+<span class='cmbx-10'>Theorem 3 </span>(Theorem B, intercalate bound)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>For every</span> <img alt='n ≥ 1  ' class='math' src='main265x.svg' /> <span class='cmti-10'>and a uniformly random Latin square</span> <img alt='X  ' class='math' src='main266x.svg' /> <span class='cmti-10'>of order</span> <img alt='n  ' class='math' src='main267x.svg' /><span class='cmti-10'>,</span>
+</p>
+   <div class='math-display'>
+<img alt='𝔼I(X ) ≤ 496n2(1+ lnn)2.
+' class='math-display' src='main268x.svg' /></div>
+   </div>
+<!-- l. 355 --><p class='indent'>
+The proof is independent of everything else and has three steps. </p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='cmti-10'>Completion counts. </span>By Brégman’s theorem and the permanent lower bound, the number of ways to complete a
+     <img alt='k× n  ' class='math' src='main269x.svg' /> Latin rectangle to a Latin square is the same for all rectangles up to a factor <img alt='       2
+en(1+lnn)   ' class='math' src='main270x.svg' />. So a statistic of the
+     first <img alt='k  ' class='math' src='main271x.svg' /> rows of a random Latin square is on average at most <img alt='       2
+en(1+lnn)   ' class='math' src='main272x.svg' /> times its average over uniformly random
+     <img alt='k× n  ' class='math' src='main273x.svg' /> rectangles.
+     </li>
+     <li class='itemize'><span class='cmti-10'>Switching. </span>In a uniformly random <img alt='(k + 1)× n  ' class='math' src='main274x.svg' /> Latin rectangle with <img alt='4(k+ 1) ≤ n  ' class='math' src='main275x.svg' />, let <img alt='T  ' class='math' src='main276x.svg' /> be twice the number
+     of intercalates through the first row. Removing an intercalate by a local switch shows that <img alt='T  ' class='math' src='main277x.svg' /> has an exponential
+     moment: <img alt='𝔼2T ≤ (120k+ 1)2120k  ' class='math' src='main278x.svg' />.
+     </li>
+     <li class='itemize'><span class='cmti-10'>Jensen and symmetry. </span>The two steps bound <img alt='   T
+𝔼 2  ' class='math' src='main279x.svg' /> for the Latin square, Jensen’s inequality turns this into a bound
+     on <img alt='𝔼T  ' class='math' src='main280x.svg' />, and the symmetry between the rows gives the theorem.</li></ul>
+                                                                                                     
+                                                                                                     
+<!-- l. 371 --><p class='noindent'>The factor <img alt='ℓn = (1+ lnn)2  ' class='math' src='main281x.svg' /> is harmless: it only enters the row bounds through <img alt='ℓn∕d ≤ n∕d2 + ℓ2n∕n  ' class='math' src='main282x.svg' />, and <img alt='∑d ≤n ℓn∕d = O(n)  ' class='math' src='main283x.svg' />.
+</p><!-- l. 374 --><p class='noindent'><span class='cmbx-10'>Remark. </span>Kwan, Sah and Sawhney <span class='cite'>[<a href='#XKSS'>9</a>]</span> proved a large deviation bound which gives <img alt='𝔼I(X ) ≤ n2∕2  ' class='math' src='main284x.svg' /> for all large <img alt='n  ' class='math' src='main285x.svg' />. With their
+theorem, Theorem B is not needed and the factor <img alt='ℓn  ' class='math' src='main286x.svg' /> disappears from all calculations. Their theorem is not used here, so that the
+proof (and its Lean verification) rests on no result outside the standard library.
+</p><!-- l. 379 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.3   </span> <a id='x1-100002.3'></a>Theorem C: transfer to a tree</h4>
+<!-- l. 381 --><p class='noindent'>For rows with <img alt='d ≤ ηn  ' class='math' src='main287x.svg' /> the columns are revealed in a random order as in Proposition <a href='#x1-4001r1'>1<!-- tex4ht:ref: prop:row  --></a>; a column revealed at time
+<img alt='1 − s  ' class='math' src='main288x.svg' /> sees about <img alt='λ = ds  ' class='math' src='main289x.svg' /> available symbols. The interval of <img alt='λ  ' class='math' src='main290x.svg' /> is cut in three, for constants <img alt='0 &lt; 𝜃 &lt; 1 &lt; Λ  ' class='math' src='main291x.svg' />:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><img alt='λ ≥ Λ  ' class='math' src='main292x.svg' />: the rule <img alt='q(w ) ∝ 1∕Mw  ' class='math' src='main293x.svg' /> of Proposition <a href='#x1-4001r1'>1<!-- tex4ht:ref: prop:row  --></a>;
+     </li>
+     <li class='itemize'><img alt='𝜃 ≤ λ &lt; Λ  ' class='math' src='main294x.svg' />: a <span class='cmti-10'>local rule</span> <img alt='ψ  ' class='math' src='main295x.svg' /> of radius <img alt='r  ' class='math' src='main296x.svg' />, i.e. a guess that depends only on the ball of radius <img alt='r  ' class='math' src='main297x.svg' /> around <img alt='u  ' class='math' src='main298x.svg' /> in the
+     graph of unrevealed columns and available symbols;
+     </li>
+     <li class='itemize'><img alt='λ &lt; 𝜃  ' class='math' src='main299x.svg' />: all remaining columns are guessed at once by a uniformly random perfect matching; this costs at most
+     <img alt='ln2  ' class='math' src='main300x.svg' /> per alternating cycle among them, and the expected number of alternating cycles is bounded by counting as
+     in Lemma <a href='#x1-6002r4'>4<!-- tex4ht:ref: q-bound  --></a>.</li></ul>
+<!-- l. 395 --><p class='indent'>   Let <img alt='𝒯 λ  ' class='math' src='main301x.svg' /> be the following random rooted tree with a perfect matching. The root (a column) is matched to one marked child and
+has <img alt='Po(λ)  ' class='math' src='main302x.svg' /> further children; a vertex matched to its parent has <img alt='Po(λ)  ' class='math' src='main303x.svg' /> children; any other vertex is matched to one of its children
+and has <img alt='Po (λ)  ' class='math' src='main304x.svg' /> further children. The cost of a local rule <img alt='ψ  ' class='math' src='main305x.svg' /> on the tree is <img alt='C ψ∞(λ) = 𝔼 [− ln ψ(marked child)]  ' class='math' src='main306x.svg' />, and we
+put
+</p>
+   <div class='math-display'>
+<img alt='                    ∫ Λ                    ∫ Λ
+κ (𝜃,Λ) = K ∗− I(Λ)+    Cψ (λ)dλ,    I(Λ) =    (2𝔼 ln(1 +P  )+ ln ℰ (λ))dλ,
+ ψ         0         𝜃   ∞                  0           λ      ∞
+' class='math-display' src='main307x.svg' /></div>
+<!-- l. 406 --><p class='indent'>   where <img alt='Pλ  ' class='math' src='main308x.svg' /> is a Poisson variable of mean <img alt='λ  ' class='math' src='main309x.svg' /> and <img alt='ℰ∞ (λ)  ' class='math' src='main310x.svg' /> is the limit of <img alt='ℰ (s)  ' class='math' src='main311x.svg' /> as <img alt='d → ∞ ' class='math' src='main312x.svg' /> with <img alt='ds = λ  ' class='math' src='main313x.svg' />. The term
+<img alt='− I(Λ )  ' class='math' src='main314x.svg' /> is what is saved by not using the rule <img alt='1∕Mw  ' class='math' src='main315x.svg' /> for <img alt='λ &lt; Λ  ' class='math' src='main316x.svg' />, and the integral is what the local rule costs
+instead.
+</p>
+   <div class='newtheorem'>
+<!-- l. 411 --><p class='noindent'><span class='head'>
+<a id='x1-10001r4'></a>
+<span class='cmbx-10'>Theorem 4 </span>(Theorem C, transfer)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>Let</span> <img alt='ψ  ' class='math' src='main317x.svg' /> <span class='cmti-10'>be a local rule and</span> <img alt='0 &lt; 𝜃 &lt; 1 &lt; Λ  ' class='math' src='main318x.svg' /><span class='cmti-10'>,</span> <img alt='𝜖 &gt; 0  ' class='math' src='main319x.svg' /><span class='cmti-10'>. There is</span> <img alt='d0   ' class='math' src='main320x.svg' />  <span class='cmti-10'>such that for</span>
+<img alt='d0 ≤ d ≤ n  ' class='math' src='main321x.svg' /><span class='cmti-10'>,</span>
+                                                                                                     
+                                                                                                     
+</p>
+   <div class='math-display'>
+<img alt='                            n             ∘ ----   n
+Hd ≤ n(ln d− 1)+ (κψ(𝜃,Λ)+ 𝜖)d + lnd + O(1+  n∕d + d3∕2).
+' class='math-display' src='main322x.svg' /></div>
+   </div>
+<!-- l. 418 --><p class='indent'>
+The proof couples the ball around <img alt='u  ' class='math' src='main323x.svg' /> in the leftover graph of a random Latin square with <img alt='𝒯ds  ' class='math' src='main324x.svg' />. The two differ only when the
+exploration of the ball meets a vertex twice, and the expected number of such repeats is bounded by counting patterns in a
+random Latin square, as in Proposition <a href='#x1-4002r2'>2<!-- tex4ht:ref: lem:exch  --></a>. The patterns that contain two edges of the same row are controlled
+by Theorem B. The <img alt='𝜖  ' class='math' src='main325x.svg' /> comes from mixing <img alt='ψ  ' class='math' src='main326x.svg' /> with the uniform guess, so that the cost of a wrong prediction is
+bounded.
+</p><!-- l. 426 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.4   </span> <a id='x1-110002.4'></a>Theorem D: the tree limit</h4>
+<!-- l. 428 --><p class='noindent'>The best rule of radius <img alt='r  ' class='math' src='main327x.svg' /> (the <span class='cmti-10'>cavity rule</span>) guesses the conditional law of the marked child given the tree up to depth <img alt='r  ' class='math' src='main328x.svg' />. Its cost
+<img alt='cr(λ)  ' class='math' src='main329x.svg' /> decreases in <img alt='r  ' class='math' src='main330x.svg' />, to a limit <img alt='c∗(λ)  ' class='math' src='main331x.svg' />, so
+</p>
+   <div class='math-display'>
+<img alt='                       ∫
+infκ (𝜃,Λ) = K ∗− I(Λ)+  Λ c(λ)dλ.
+ ψ  ψ         0         𝜃   ∗
+' class='math-display' src='main332x.svg' /></div>
+   <div class='newtheorem'>
+<!-- l. 435 --><p class='noindent'><span class='head'>
+<a id='x1-11001r5'></a>
+<span class='cmbx-10'>Theorem 5 </span>(Theorem D, tree limit)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>For every</span> <img alt='δ &gt; 0  ' class='math' src='main333x.svg' /> <span class='cmti-10'>there are</span> <img alt='𝜃  ' class='math' src='main334x.svg' /><span class='cmti-10'>,</span> <img alt='Λ  ' class='math' src='main335x.svg' /> <span class='cmti-10'>and a local rule</span> <img alt='ψ  ' class='math' src='main336x.svg' /> <span class='cmti-10'>with</span> <img alt='          1
+κ ψ(𝜃,Λ ) ≤ 2 + δ  ' class='math' src='main337x.svg' /><span class='cmti-10'>.</span>
+</p>
+   </div>
+<!-- l. 438 --><p class='indent'>
+By the lower bound and Theorem C, <img alt='κ  ≥ 1
+ ψ   2  ' class='math' src='main338x.svg' /> for every local rule, so Theorem D is sharp. It rests on three facts about <img alt=' 𝒯
+  λ  ' class='math' src='main339x.svg' />. Let
+<img alt='ℓ,ℓ′ ' class='math' src='main340x.svg' /> be independent copies of the likelihood ratio of the subtree below a child of the root, <img alt='A(λ) = 𝔼ln(1 + ℓℓ′∕λ)  ' class='math' src='main341x.svg' />
+and
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='G(λ) = c∗(λ)− λA(λ).
+' class='math-display' src='main342x.svg' /></div>
+<!-- l. 446 --><p class='indent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-11003x1'>(Normalisation) <img alt='K0∗− I(Λ) = − (Λ lnΛ − Λ)+ O(1∕Λ)  ' class='math' src='main343x.svg' />.
+     </li>
+<li class='enumerate' id='x1-11005x2'>(Bethe inequality) For <img alt='0 &lt; 𝜃 ≤ Λ  ' class='math' src='main344x.svg' /> and every <img alt=' ′
+𝜖 &gt; 0  ' class='math' src='main345x.svg' />, <img alt='∫
+  Λ                      ′
+ 𝜃  c∗(λ)dλ ≤ ΛG (Λ)+ 𝜃+ 𝜖 ' class='math' src='main346x.svg' />, up to replacing <img alt='Λ  ' class='math' src='main347x.svg' /> by <img alt='Λ + h  ' class='math' src='main348x.svg' />
+     on the right with <img alt='h  ' class='math' src='main349x.svg' /> small. Its proof uses that the laws of <img alt='ℓ  ' class='math' src='main350x.svg' /> are a fixed point of the tree recursion, that <img alt='G  ' class='math' src='main351x.svg' /> is
+     non-decreasing, and a second-order expansion of the functional <img alt='G  ' class='math' src='main352x.svg' /> around the fixed point, written with Laplace
+     transforms. (Whether equality holds for <img alt='𝜃 = 0  ' class='math' src='main353x.svg' /> is not known; numerically it does.)
+     </li>
+<li class='enumerate' id='x1-11007x3'>(Large <img alt='Λ  ' class='math' src='main354x.svg' />) <img alt='G(λ) ≤ lnλ − 1+-1-+ 14
+               2λ   λ2  ' class='math' src='main355x.svg' /> for <img alt='λ ≥ 1  ' class='math' src='main356x.svg' />. This holds because <img alt='G  ' class='math' src='main357x.svg' /> is at most its value for the tree of depth
+     one, which is an explicit Poisson sum.</li></ol>
+<!-- l. 458 --><p class='noindent'>Together,
+</p>
+   <div class='math-display'>
+<img alt='inψfκ ψ ≤ − (Λ lnΛ − Λ )+Λ G(Λ)+ 𝜃+ 𝜖′+O (1∕Λ) ≤ − (Λ lnΛ− Λ)+ Λ ln Λ− Λ + 12+𝜃 +𝜖′+ O(1∕Λ) = 12+ 𝜃+ 𝜖′+ O(1
+' class='math-display' src='main358x.svg' /></div>
+<!-- l. 465 --><p class='indent'>   and one takes <img alt='𝜃  ' class='math' src='main359x.svg' />, <img alt='′
+𝜖 ' class='math' src='main360x.svg' /> small and <img alt='Λ  ' class='math' src='main361x.svg' /> large. Note where the <img alt='1
+2  ' class='math' src='main362x.svg' /> comes from: it is the term <img alt='1-
+2λ  ' class='math' src='main363x.svg' /> in fact 3, multiplied by
+<img alt='Λ  ' class='math' src='main364x.svg' />.
+</p><!-- l. 468 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.5   </span> <a id='x1-120002.5'></a>How the theorems combine</h4>
+<!-- l. 470 --><p class='noindent'>Fix <img alt='δ &gt; 0  ' class='math' src='main365x.svg' /> and take <img alt='ψ,𝜃,Λ  ' class='math' src='main366x.svg' /> from Theorem <a href='#x1-11001r5'>5<!-- tex4ht:ref: thm:tree  --></a>, then <img alt='η &gt; 0  ' class='math' src='main367x.svg' /> small. Use Proposition <a href='#x1-8001r3'>3<!-- tex4ht:ref: prop:dense  --></a> for <img alt='d &gt; ηn  ' class='math' src='main368x.svg' />, Theorem <a href='#x1-10001r4'>4<!-- tex4ht:ref: thm:transfer  --></a> (with <img alt='𝜖 = δ  ' class='math' src='main369x.svg' />) for
+<img alt='d0 ≤ d ≤ ηn  ' class='math' src='main370x.svg' />, and the trivial bound <img alt='Hd ≤ n ln d  ' class='math' src='main371x.svg' /> for the <img alt='O(1)  ' class='math' src='main372x.svg' /> rows with <img alt='d &lt; d0  ' class='math' src='main373x.svg' />: </p><table class='multline-star'><tr><td><img alt='       ∑n      ∑n             ∑          n         ∑                 n
+lnLn =    Hd ≤    n(ln d− 1)+     ((12 + 2δ)d + lnd)+   (ln d− 12 ln n+ 29-d)+ O(n)
+       d=1     d=1           d≤ηn                 d&gt;ηn
+                   ≤ n2(lnn − 2) + 12nlnn +(12 + 2δ)n ln n+ η nlnn+ 12nlnn +O δ,η(n)
+                                                            |------------------------------------|
+                                                          = n2(lnn − 2)+ (3+ 2δ+ η)nlnn + Oδ,η(n) |
+                                                            --------------2----------------------|  ' src='main374x.svg' /></td></tr></table>where it
+was used that <p><img alt='∑                        2    2          1
+  d≤nn(lnd− 1) = nln n!− n = n (lnn − 2) + 2nlnn + O(n)  ' class='math' src='main375x.svg' /></p> (Stirling), <p><img alt='∑     1
+  d≤ηnd ≤ ln n+ 1  ' class='math' src='main376x.svg' /></p>,
+<p><img alt='∑
+  d≤ ηn ln d ≤ η nlnn  ' class='math' src='main377x.svg' /></p>, <p><img alt='∑
+  d&gt;ηn(lnd − 12 lnn) ≤ 12nlnn  ' class='math' src='main378x.svg' /></p>, <p><img alt='∑
+  d&gt;ηn nd ≤ nη  ' class='math' src='main379x.svg' /></p>, and <p><img alt='∑  ∘ ----
+  d( n ∕d + nd−3∕2) = O(n)  ' class='math' src='main380x.svg' /></p>. Since <p><img alt='δ  ' class='math' src='main381x.svg' /></p> and <p><img alt='     η  ' class='math' src='main382x.svg' /></p>
+are arbitrary, the coefficient of <p><img alt='n ln n  ' class='math' src='main383x.svg' /></p> is <p><img alt='3+ o(1)
+2  ' class='math' src='main384x.svg' /></p>.
+<!-- l. 491 --><p class='indent'>   So the three halves are: <img alt='1
+2  ' class='math' src='main385x.svg' /> from Stirling’s formula in the main term, <img alt='1
+2  ' class='math' src='main386x.svg' /> from the tree constant (Theorems B, C, D), and <img alt='     1
+     2  ' class='math' src='main387x.svg' />
+from <img alt='lnd−  1ln n
+      2  ' class='math' src='main388x.svg' /> on the dense rows (Theorem A).
+</p><!-- l. 495 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>3   </span> <a id='x1-130003'></a>Explicit rate overview</h3>
+<!-- l. 497 --><p class='noindent'>The proof of the previous section gives no rate for the <img alt='o(1)  ' class='math' src='main389x.svg' />: in Theorem D the radius of the rule <img alt='ψ  ' class='math' src='main390x.svg' /> is not controlled as <img alt='  δ → 0  ' class='math' src='main391x.svg' />,
+because <img alt='cr → c∗ ' class='math' src='main392x.svg' /> is only known as a limit, and the constants of Theorem C depend on <img alt='ψ  ' class='math' src='main393x.svg' /> in an unspecified way. The note <span class='cite'>[<a href='#Xrate'>2</a>]</span>
+makes both quantitative.
+</p>
+   <div class='newtheorem'>
+<!-- l. 502 --><p class='noindent'><span class='head'>
+<a id='x1-13001r6'></a>
+<span class='cmbx-10'>Theorem 6 </span>(claimed)<span class='cmbx-10'>.</span>  </span>
+</p>
+   <div class='math-display'>
+<img alt='ln Ln = n2(lnn − 2)+ 3 nlnn +O (n(ln n)11∕12(lnlnn)1∕12).
+                   2
+' class='math-display' src='main394x.svg' /></div>
+   </div>
+<!-- l. 506 --><p class='indent'>
+<span class='cmbx-10'>Status. </span>Unlike Theorems <a href='#x1-2001r1'>1<!-- tex4ht:ref: lnn-gap  --></a> and <a href='#x1-7001r2'>2<!-- tex4ht:ref: thm:threehalves  --></a>, this theorem is <span class='cmti-10'>not </span>formalized in Lean, and its proof has not been checked independently. It
+should be read as a claim.
+</p><!-- l. 512 --><p class='indent'>   The lower bound already has the error <img alt='O(n)  ' class='math' src='main395x.svg' />, so again only the upper bound matters. Theorems A and B are used
+unchanged; Theorems D and C are replaced by the following two.
+</p>
+   <div class='newtheorem'>
+<!-- l. 515 --><p class='noindent'><span class='head'>
+<a id='x1-13002r7'></a>
+<span class='cmbx-10'>Theorem 7 </span>(Theorem D<img alt='′ ' class='math' src='main396x.svg' />, Bethe inequality at finite depth)<span class='cmbx-10'>.</span>  </span>  <span class='cmti-10'>There  is  a  constant</span>  <img alt='C
+ 1   ' class='math' src='main397x.svg' />  <span class='cmti-10'>such  that  for  every  integer</span>
+<img alt='r ≥ 2  ' class='math' src='main398x.svg' /><span class='cmti-10'>, with</span> <img alt='Λ = r1∕12   ' class='math' src='main399x.svg' /> <span class='cmti-10'>and</span> <img alt='𝜃 = r− 1∕12   ' class='math' src='main400x.svg' /><span class='cmti-10'>, the cavity rule of radius</span> <img alt='r  ' class='math' src='main401x.svg' /> <span class='cmti-10'>satisfies</span>
+                                                                                                     
+                                                                                                     
+</p>
+   <div class='math-display'>
+<img alt='           ∫ Λ
+K ∗0 − I(Λ) +   cr(λ)dλ ≤ 1 + C1r−1∕12.
+            𝜃           2
+' class='math-display' src='main402x.svg' /></div>
+   </div>
+<!-- l. 521 --><p class='indent'>
+This is Theorem D with a rate. It is not obtained from a rate for <img alt='cr → c∗ ' class='math' src='main403x.svg' />, which is not known. Instead the proof of the Bethe
+inequality is repeated at finite depth, where the laws of the likelihood ratio at depth <img alt='j  ' class='math' src='main404x.svg' /> are no longer a fixed point of the recursion.
+The amount <img alt='δj  ' class='math' src='main405x.svg' /> by which they fail to be one is a difference of a bounded monotone sequence, so <img alt='∑  δj ≤ 1
+  j  ' class='math' src='main406x.svg' />, and among the
+depths <img alt='j ≤ R  ' class='math' src='main407x.svg' /> there is one with defect at most of order <img alt='1∕R  ' class='math' src='main408x.svg' />. Since <img alt='cr  ' class='math' src='main409x.svg' /> is non-increasing in <img alt='r  ' class='math' src='main410x.svg' />, that depth suffices. Balancing
+the resulting error <img alt='O (1∕(hR ))  ' class='math' src='main411x.svg' /> against the other small parameters of the Bethe inequality gives the exponent
+<img alt='-1
+12 ' class='math' src='main412x.svg' />.
+</p>
+   <div class='newtheorem'>
+<!-- l. 531 --><p class='noindent'><span class='head'>
+<a id='x1-13003r4'></a>
+<span class='cmbx-10'>Proposition 4 </span>(Theorem C<img alt='′ ' class='math' src='main413x.svg' />, transfer with explicit constants)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>There are constants</span> <img alt='C0,d∗ ' class='math' src='main414x.svg' /> <span class='cmti-10'>such that for every row with</span>
+<img alt='d∗ ≤ d ≤ n  ' class='math' src='main415x.svg' /><span class='cmti-10'>, every integer</span> <img alt='r ≥ 2  ' class='math' src='main416x.svg' /><span class='cmti-10'>, all</span> <img alt='0 &lt; 𝜃 ≤ 1
+       2   ' class='math' src='main417x.svg' /><span class='cmti-10'>,</span> <img alt='Λ ≥ 1  ' class='math' src='main418x.svg' /> <span class='cmti-10'>with</span> <img alt='2Λ(1+ Λ) ≤ d  ' class='math' src='main419x.svg' /><span class='cmti-10'>,</span> <img alt='0 &lt; 𝜖 ≤ 1
+       2   ' class='math' src='main420x.svg' /> <span class='cmti-10'>and every local rule</span> <img alt='ψ  ' class='math' src='main421x.svg' /> <span class='cmti-10'>of radius</span>
+<img alt='r  ' class='math' src='main422x.svg' /><span class='cmti-10'>,</span> </p><table class='multline-star'><tr><td><img alt='                     n-                      ℓn  n-Λ3
+Hd ≤ n(ln d− 1)+ ln d+ d [κψ(𝜃,Λ) +2Λ 𝜖]+ C0 (1 + d +  d2 )
+                                          ∘ n-   2n   45√n-ℓn                                  e
+                                 + Tr(Λ,𝜖)(  d-+ d3∕2 +---d---),   Tr(Λ,𝜖) = (2r+ 4)2r+5 (3Λ )r+3 ln 𝜖.
+' src='main423x.svg' /></td></tr></table>
+   </div>
+<!-- l. 541 --><p class='indent'>
+This is Theorem C with the dependence on the rule made explicit: the number of patterns that can occur in a ball of radius <img alt='    r  ' class='math' src='main424x.svg' /> is
+<img alt='eO(rlnr)  ' class='math' src='main425x.svg' />, and this is the factor <img alt='T
+ r  ' class='math' src='main426x.svg' />. It multiplies <img alt='∘n-∕d-+ nd−3∕2  ' class='math' src='main427x.svg' />, which is small compared with <img alt='n
+d  ' class='math' src='main428x.svg' /> when both <img alt='d  ' class='math' src='main429x.svg' /> and <img alt='  n∕d  ' class='math' src='main430x.svg' /> are
+large. So the radius may grow with <img alt='n  ' class='math' src='main431x.svg' />, and may depend on the row.
+</p><!-- l. 547 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>3.1   </span> <a id='x1-140003.1'></a>How the theorems combine</h4>
+<!-- l. 549 --><p class='noindent'>Let <img alt='η = 1∕lnn  ' class='math' src='main432x.svg' />. </p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='cmti-10'>Dense    rows,</span>    <img alt='d ≥ ηn  ' class='math' src='main433x.svg' /><span class='cmti-10'>.    </span>By    Proposition <a href='#x1-8001r3'>3<!-- tex4ht:ref: prop:dense  --></a>,    the    terms    beyond    <img alt='n(ln d− 1)  ' class='math' src='main434x.svg' />    sum    to    at    most
+     <img alt='1             1         1
+2n ln n+ 29n ln η + O (n) = 2n ln n+ O (n ln ln n)  ' class='math' src='main435x.svg' />.
+     </li>
+     <li class='itemize'><span class='cmti-10'>Rows with</span> <img alt='d &lt; d1   ' class='math' src='main436x.svg' />, for a constant <img alt='d1  ' class='math' src='main437x.svg' />: Brégman’s theorem gives <img alt='Hd ≤ n(lnd− 1)+ O (n)  ' class='math' src='main438x.svg' />, in total <img alt='O(n)  ' class='math' src='main439x.svg' />.
+                                                                                                     
+                                                                                                     
+     </li>
+     <li class='itemize'>
+     <!-- l. 556 --><p class='noindent'><span class='cmti-10'>Sparse rows,</span> <img alt='d1 ≤ d &lt; ηn  ' class='math' src='main440x.svg' /><span class='cmti-10'>. </span>Let <img alt='              n
+m = min (lnd,lnd)  ' class='math' src='main441x.svg' /> and use the cavity rule of radius
+     </p>
+<div class='math-display'>
+<img alt='            m
+r = r(d) = ⌊----⌋,    Λ = r1∕12,  𝜃 = r−1∕12, 𝜖 = r−1∕6.
+          12 lnm
+' class='math-display' src='main442x.svg' /></div>
+     <!-- l. 562 --><p class='noindent'>This choice makes <img alt='          n 1∕4
+Tr ≤ min(d,d)  ' class='math' src='main443x.svg' />, so by Theorems C<img alt='′ ' class='math' src='main444x.svg' /> and D<img alt='′ ' class='math' src='main445x.svg' />
+     </p>
+<div class='math-display'>
+<img alt='                                                                             3∕4√--
+Hd ≤ n(lnd − 1)+ ln d+ n-[1 + (C1 + 2)r(d)−1∕12]+ O(1+ ℓn + n-lnd-+ (n)3∕4 +-n-+ n----ℓn).
+                     d 2                           d    d2     d      d5∕4    d5∕4
+' class='math-display' src='main446x.svg' /></div>
+     </li></ul>
+<!-- l. 569 --><p class='noindent'>Summing over the sparse rows, <img alt='∑ lnd ≤ ηn ln n = n  ' class='math' src='main447x.svg' />, <img alt='∑  n-≤ 1n ln n+ n
+   2d   2  ' class='math' src='main448x.svg' />, all terms inside the <img alt='O (⋅)  ' class='math' src='main449x.svg' /> sum to <img alt='O (n)  ' class='math' src='main450x.svg' />, and the
+remaining term is
+</p>
+   <div class='math-display'>
+<img alt='  ∑    n     −1∕12      ∫ ln n lny 1∕12             11∕12      1∕12
+       -d r(d)   = O (n     (-y-)   dy) = O(n (lnn)   (ln ln n)   ),
+d1≤d&lt;ηn                 1
+' class='math-display' src='main451x.svg' /></div>
+<!-- l. 576 --><p class='indent'>   after substituting <img alt='y = ln d  ' class='math' src='main452x.svg' /> for <img alt='    √--
+d ≤  n  ' class='math' src='main453x.svg' /> and <img alt='      n
+y = ln d  ' class='math' src='main454x.svg' /> for <img alt='   √ --
+d &gt;  n  ' class='math' src='main455x.svg' />. With <img alt='∑              2           1
+  dn(ln d− 1) = n (lnn− 2)+ 2nlnn +O (n)  ' class='math' src='main456x.svg' />
+this gives
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='|--------------------------------------------------|
+|       2          3                11∕12      1∕12 |
+lnLn ≤ n (ln n− 2)+ 2 nlnn + O(n(lnn)    (lnlnn)   ) |
+----------------------------------------------------
+' class='math-display' src='main457x.svg' /></div>
+<!-- l. 582 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>3.2   </span> <a id='x1-150003.2'></a>What limits the rate</h4>
+<!-- l. 584 --><p class='noindent'>The only term that is not <img alt='O (nlnln n)  ' class='math' src='main458x.svg' /> is the one with <img alt='   −1∕12
+r(d)  ' class='math' src='main459x.svg' />, so the rate is decided by the exponent in Theorem D<img alt=' ′ ' class='math' src='main460x.svg' />.
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>If Theorem D<img alt='′ ' class='math' src='main461x.svg' /> held with <img alt=' −a
+r  ' class='math' src='main462x.svg' /> for some <img alt='a &gt; 1  ' class='math' src='main463x.svg' />, the same calculation would give the error <img alt='O (n ln ln n)  ' class='math' src='main464x.svg' />, which
+     then comes from the dense rows only. A Monte Carlo computation suggests that the true rate is about <img alt=' −2
+r  ' class='math' src='main465x.svg' />.
+     </li>
+     <li class='itemize'>An error <img alt='O(n)  ' class='math' src='main466x.svg' /> would in addition need Proposition <a href='#x1-8001r3'>3<!-- tex4ht:ref: prop:dense  --></a> with a constant tending to <img alt='1
+2  ' class='math' src='main467x.svg' /> in place of <img alt='29  ' class='math' src='main468x.svg' /> as <img alt='d∕n → 0  ' class='math' src='main469x.svg' />.
+     </li>
+     <li class='itemize'>The transfer is not an obstacle: it only needs <img alt='              1∕4
+Tr ≤ min(d,n∕d)  ' class='math' src='main470x.svg' />, and the radius <img alt='lnd∕lnlnd  ' class='math' src='main471x.svg' /> is close to the largest
+     for which the neighbourhood of a column in the leftover graph is a tree with high probability.
+     </li>
+     <li class='itemize'>Write    <img alt='        2          3
+ln Ln = n (lnn − 2)+ 2nlnn + Rn  ' class='math' src='main472x.svg' />.     Making    the    <img alt='O(n)  ' class='math' src='main473x.svg' />    of    the    lower    bound    explicit
+     gives <img alt='Rn ≥ c0n+ O (lnn)  ' class='math' src='main474x.svg' /> with <img alt='     3
+c0 = 2 ln2π − 1 ≈ 1.76  ' class='math' src='main475x.svg' />. Whether <img alt='Rn = O(n)  ' class='math' src='main476x.svg' />, and what the coefficient of <img alt='n  ' class='math' src='main477x.svg' /> is,
+     is open.</li></ul>
+<!-- l. 600 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>4   </span> <a id='x1-160004'></a>General Probabilistic Tools</h3>
+   <div class='newtheorem'>
+<!-- l. 602 --><p class='noindent'><span class='head'>
+<a id='x1-16001r5'></a>
+<span class='cmbx-10'>Proposition 5 </span>(Covariance Bound)<span class='cmbx-10'>.</span>  </span> <span class='cmti-10'>Let</span> <img alt='(ξi)  ' class='math' src='main478x.svg' /> <span class='cmti-10'>be i.i.d. Bernoulli</span><img alt='(s)  ' class='math' src='main479x.svg' /><span class='cmti-10'>, let</span> <img alt='I1,I2   ' class='math' src='main480x.svg' /> <span class='cmti-10'>be index sets with</span> <img alt='|I1| = |I2| = k  ' class='math' src='main481x.svg' /> <span class='cmti-10'>and</span>
+<img alt='|I1 ∩ I2| = c  ' class='math' src='main482x.svg' /><span class='cmti-10'>, let</span> <img alt='     ∑
+Sj =   i∈Ij ξi  ' class='math' src='main483x.svg' /><span class='cmti-10'>, and let</span> <img alt='f1,f2 : {0,...,k} → ℝ  ' class='math' src='main484x.svg' /><span class='cmti-10'>. With</span> <img alt='Δf(j) = f (j +1) − f (j)  ' class='math' src='main485x.svg' /><span class='cmti-10'>,</span>
+</p>
+   <div class='math-display'>
+<img alt='                                         ∘------------------------
+|𝔼f1(S1)f2(S2)− 𝔼f1(Bk)𝔼f2 (Bk )| ≤  cs(1− s) 𝔼 Δf1(Bk− 1)2 𝔼Δf2 (Bk −1)2.
+' class='math-display' src='main486x.svg' /></div>
+                                                                                                     
+                                                                                                     
+   </div>
+<!-- l. 608 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 610 --><p class='indent'>   <span class='head'>
+<span class='cmti-10'>Proof.</span> </span>Let   <img alt='I1 ∩ I2 = {1,...,c} ' class='math' src='main487x.svg' />,   let   <img alt='ξ′i  ' class='math' src='main488x.svg' />   be   independent   copies   of   the   <img alt='ξi  ' class='math' src='main489x.svg' />,   and   let   <img alt='  (j)
+S2  ' class='math' src='main490x.svg' />   be   <img alt='S2  ' class='math' src='main491x.svg' />   with
+<img alt='ξ1,...,ξj  ' class='math' src='main492x.svg' />  replaced   by   <img alt='ξ′1,...,ξ′j  ' class='math' src='main493x.svg' />.   Then   <img alt='S(20) = S2  ' class='math' src='main494x.svg' />,   and   <img alt='S(2c)  ' class='math' src='main495x.svg' />    is   independent   of   <img alt='S1  ' class='math' src='main496x.svg' />    and   distributed
+as   <img alt='Bk  ' class='math' src='main497x.svg' />.   So   the   left   side   equals   <img alt='|∑c   𝔼 [f1(S1)(f2(S(j−1))− f2(S(j)))]|
+   j=1            2          2 ' class='math' src='main498x.svg' />.   Fix   <img alt='j  ' class='math' src='main499x.svg' />  and   write   <img alt='S1 = S′ + ξj
+     1  ' class='math' src='main500x.svg' />,
+<img alt='  (j−1)
+S2    = T + ξj  ' class='math' src='main501x.svg' />,  <img alt=' (j)       ′
+S2  = T + ξj  ' class='math' src='main502x.svg' />,  where  <img alt='  ′
+(S1,T)  ' class='math' src='main503x.svg' />  is  independent  of  <img alt='    ′
+(ξj,ξj)  ' class='math' src='main504x.svg' />  and  <img alt='  ′
+S1  ' class='math' src='main505x.svg' />,  <img alt='T  ' class='math' src='main506x.svg' /> are  each  distributed  as
+<img alt='Bk −1  ' class='math' src='main507x.svg' />. Then <img alt='   (j−1)      (j)
+f2(S2   )− f2(S2 ) = (ξj − ξ′j)Δf2(T)  ' class='math' src='main508x.svg' /> and <img alt='f1(S1) = f1(S′1)+ ξj Δf1(S′1)  ' class='math' src='main509x.svg' />. Since <img alt='𝔼 [ξj − ξ′j] = 0  ' class='math' src='main510x.svg' /> and
+<img alt='𝔼 [(ξj − ξ′j)ξj] = s(1 − s)  ' class='math' src='main511x.svg' />,
+</p>
+   <div class='math-display'>
+<img alt='            (j−1)       (j)
+𝔼[f1(S1)(f2(S 2   )− f2(S2  ))] = s(1− s)𝔼[Δf1(S′1)Δf2(T)].
+' class='math-display' src='main512x.svg' /></div>
+<!-- l. 621 --><p class='indent'>   Apply the Cauchy–Schwarz inequality to each of the <img alt='c  ' class='math' src='main513x.svg' /> terms.                                                                      □
+</p>
+   </div>
+<!-- l. 624 --><p class='noindent'>
+</p>
+   <h3 class='likesectionHead'><a id='x1-170004'></a>References</h3>
+<!-- l. 624 --><p class='noindent'>
+    </p><div class='thebibliography'>
+    <p class='bibitem'><span class='biblabel'>
+  [1]<span class='bibsp'>   </span></span><a id='Xmain'></a><span class='cmti-10'>The    number    of    Latin    squares:</span>    <img alt='lnLn = n2(ln n− 2)+ (32 +o(1))nlnn  ' class='math' src='main514x.svg' />,     accompanying     paper
+    (<span class='cmtt-10'>writeup/latin_squares.pdf</span>), with the Lean formalization in <span class='cmtt-10'>lean/</span>.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [2]<span class='bibsp'>   </span></span><a id='Xrate'></a><span class='cmti-10'>An explicit error term for the number of Latin squares</span>, accompanying note (<span class='cmtt-10'>writeup/latin_rate.pdf</span>).
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [3]<span class='bibsp'>   </span></span><a id='XvLW'></a>J. H. van Lint, R. M. Wilson, <span class='cmti-10'>A Course in Combinatorics</span>, Cambridge University Press, 1992, Chapter 17.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [4]<span class='bibsp'>   </span></span><a id='XKKMP'></a>L.  Kopfová,  M.  Kwan,  R.  Montgomery,  K.  Petrova,  <span class='cmti-10'>Asymptotic  probabilities  in  random  Latin  squares</span>,
+    arXiv:2611.24564 (2026).
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [5]<span class='bibsp'>   </span></span><a id='XRad'></a>J. Radhakrishnan, <span class='cmti-10'>An entropy proof of Bregman’s theorem</span>, J. Combin. Theory Ser. A 77 (1997), 161–164.
+                                                                                                     
+                                                                                                     
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [6]<span class='bibsp'>   </span></span><a id='XBregman'></a>L. M. Brègman, <span class='cmti-10'>Certain properties of nonnegative matrices and their permanents</span>, Dokl. Akad. Nauk SSSR 211
+    (1973), 27–30.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [7]<span class='bibsp'>   </span></span><a id='XEgorychev'></a>G. P. Egorychev, <span class='cmti-10'>The solution of van der Waerden’s problem for permanents</span>, Adv. Math. 42 (1981), 299–305.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [8]<span class='bibsp'>   </span></span><a id='XFalikman'></a>D. I. Falikman, <span class='cmti-10'>Proof of the van der Waerden conjecture regarding the permanent of a doubly stochastic matrix</span>,
+    Mat. Zametki 29 (1981), 931–938.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+  [9]<span class='bibsp'>   </span></span><a id='XKSS'></a>M. Kwan, A. Sah, M. Sawhney, <span class='cmti-10'>Large deviations in random Latin squares</span>, Bull. Lond. Math. Soc. 54 (2022),
+    1420–1438; arXiv:2106.11932.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+ [10]<span class='bibsp'>   </span></span><a id='XLS'></a>M. Laurent, A. Schrijver, <span class='cmti-10'>On Leonid Gurvits’s proof for permanents</span>, Amer. Math. Monthly 117 (2010), 903–911.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+ [11]<span class='bibsp'>   </span></span><a id='XAF'></a>N. Alon, S. Friedland, <span class='cmti-10'>The maximum number of perfect matchings in graphs with a given degree sequence</span>, Electron.
+    J. Combin. 15 (2008), Note 13.
+    </p>
+    <p class='bibitem'><span class='biblabel'>
+ [12]<span class='bibsp'>   </span></span><a id='XFJS'></a>A. Ferber, V. Jain, B. Sudakov, <span class='cmti-10'>Number of</span> <img alt='1  ' class='math' src='main515x.svg' /><span class='cmti-10'>-factorizations of regular high-degree graphs</span>, Combinatorica 40
+    (2020), 315–344; arXiv:1803.10360.</p></div>
+    
+</body> 
+</html>
