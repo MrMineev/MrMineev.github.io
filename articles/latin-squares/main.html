@@ -39,12 +39,12 @@ img.math{margin:0 0.04em 0 0.12em;}
 <p>This Thursday, while solving <a href='https://artofproblemsolving.com/community/c6h1629925p10229024'>Polish 2018 P6</a>, I remembered the well-known fact that a complete graph on an odd number of vertices can be decomposed into Hamiltonian cycles, which led me to wonder how many such decompositions there are. After asking Gemini, I was informed that this is an open problem where the lower and upper bounds are quite far apart from each other. I jokingly told my friend &#8220;there ain&#8217;t nothing a Devin Max subscription can&#8217;t beat&#8221; and decided to just have Devin Ultra try to come up with a better bound. After around an hour of thinking it came back with <img alt='H(K_n) = ((1+o(1)) n/e^2)^{n^2/2}' class='math' src='intro-formula.svg' style='height:21pt;' /> (a claim that has not been formally verified). It then claimed that the method could be used to improve the asymptotics for Latin squares, and several days and a lot of prompting later it had produced improved bounds on the number of Latin squares, together with a Lean formalization.</p>
    </div>
    <div class='stats-box'>
-<div class='stat'><span class='stat-num'>24,474</span><span class='stat-label'>lines of Lean 4</span></div>
-<div class='stat'><span class='stat-num'>155</span><span class='stat-label'>Lean files</span></div>
-<div class='stat'><span class='stat-num'>1,046</span><span class='stat-label'>theorems and lemmas</span></div>
+<div class='stat'><span class='stat-num'>25,132</span><span class='stat-label'>lines of Lean 4</span></div>
+<div class='stat'><span class='stat-num'>158</span><span class='stat-label'>Lean files</span></div>
+<div class='stat'><span class='stat-num'>1,074</span><span class='stat-label'>theorems and lemmas</span></div>
 <div class='stat'><span class='stat-num'>0</span><span class='stat-label'><span style='font-family:monospace'>sorry</span> remaining</span></div>
 <div class='stat'><span class='stat-num'>22</span><span class='stat-label'>Devin sessions (1 main, 21 parallel)</span></div>
-<div class='stat'><span class='stat-num'>27 hours</span><span class='stat-label'>of Devin working time (16 main, 11 parallel)</span></div>
+<div class='stat'><span class='stat-num'>28 hours</span><span class='stat-label'>of Devin working time (17 main, 11 parallel)</span></div>
    </div>
    <section class='abstract' role='doc-abstract'> 
 <h3 class='abstracttitle'>
@@ -73,19 +73,22 @@ Ln = (n∕e ) e  ' class='math' src='main6x.svg' /><span class='cmr-9'>, and the
      <!-- l. 44 --><p class='indent'>    <span class='cmr-9'>Section 1 gives the proof of the</span> <img alt='O (n ln n)  ' class='math' src='main9x.svg' /> <span class='cmr-9'>gap in full. Sections 2 and 3 are overviews: they state the key theorems
      </span><span class='cmr-9'>behind the two sharper results and show how they combine; the proofs of these theorems are in the accompanying
      </span><span class='cmr-9'>papers </span><span class='cite'><span class='cmr-9'>[</span><a href='#Xmain'><span class='cmr-9'>1</span></a><span class='cmr-9'>, </span><a href='#Xrate'><span class='cmr-9'>2</span></a><span class='cmr-9'>]</span></span><span class='cmr-9'>.</span>
-     </p><!-- l. 31 --><p class='indent'>    <span class='cmr-9'>The result extends to Latin rectangles. Let</span> <img alt='L(k,n)  ' class='math' src='rect0x.svg' /> <span class='cmr-9'>be the number of</span> <img alt='k× n  ' class='math' src='rect1x.svg' /> <span class='cmr-9'>Latin rectangles. For every</span> <img alt='k = k(n) &lt; n  ' class='math' src='rect2x.svg' /><span class='cmr-9'>,</span>
+     </p><!-- l. 33 --><p class='indent'>   <span class='cmr-9'>The  result  extends  to  Latin  rectangles.  Let</span>  <img alt='L(k,n)  ' class='math' src='rs0x.svg' />  <span class='cmr-9'>be  the  number  of</span>  <img alt='k× n  ' class='math' src='rs1x.svg' />  <span class='cmr-9'>Latin  rectangles.  For  every</span>
+     <img alt='k = k(n)&lt; n  ' class='math' src='rs2x.svg' /><span class='cmr-9'>,</span>
      </p>
    <div class='math-display'>
-<img alt='              k (n)kn    k −n∕2 −k∕2
-lnL (k,n)= ln[(n!)(-nk-)(1− n-)   e   ]+ o(n lnn),
-' class='math-display' src='rect3x.svg' /></div>
-     <!-- l. 35 --><p class='indent'>    <span class='cmr-9'>so the formula of Godsil and McKay, known to be asymptotically exact for</span> <img alt='k = o(n)  ' class='math' src='rect4x.svg' /><span class='cmr-9'>, gives</span> <img alt='L(k,n)  ' class='math' src='rect5x.svg' /> <span class='cmr-9'>up to a factor</span>
+<img alt='              k (n)kn    k-−n∕2 −k∕2
+lnL (k,n)= ln[(n!)( nk )(1− n )   e   ]+ o(n lnn),
+' class='math-display' src='rs3x.svg' /></div>
+     <!-- l. 37 --><p class='indent'>    <span class='cmr-9'>so the formula of Godsil and McKay, known to be asymptotically exact for</span> <img alt='k = o(n)  ' class='math' src='rs4x.svg' /><span class='cmr-9'>, gives</span> <img alt='L(k,n)  ' class='math' src='rs5x.svg' /> <span class='cmr-9'>up to a factor</span>
      <img alt=' o(nlnn)
-e  ' class='math' src='rect6x.svg' /> <span class='cmr-9'>for every number of rows. This is also formally verified in Lean 4; it is described in Section 5 and proved in
-     </span><span class='cite'><span class='cmr-9'>[</span><a href='#Xrect'><span class='cmr-9'>3</span></a><span class='cmr-9'>]</span></span><span class='cmr-9'>.</span>
+e  ' class='math' src='rs6x.svg' /> <span class='cmr-9'>for every number of rows. Away from squares the error is smaller: for all</span> <img alt='k ≤ n− 3  ' class='math' src='rs7x.svg' /> <span class='cmr-9'>the two sides differ by at
+     </span><span class='cmr-9'>most</span> <img alt='137n ln -n-
+       n−k  ' class='math' src='rs8x.svg' /><span class='cmr-9'>, so for</span> <img alt='k ≤ (1− η)n  ' class='math' src='rs9x.svg' /> <span class='cmr-9'>the formula gives</span> <img alt='L (k,n)  ' class='math' src='rs10x.svg' /> <span class='cmr-9'>up to a factor</span> <img alt='eOη(n)  ' class='math' src='rs11x.svg' /><span class='cmr-9'>. Both statements are also
+     </span><span class='cmr-9'>formally verified in Lean 4; they are described in Section 5 and proved in </span><span class='cite'><span class='cmr-9'>[</span><a href='#Xrect'><span class='cmr-9'>3</span></a><span class='cmr-9'>]</span></span><span class='cmr-9'>.</span>
      </p><!-- l. 48 --><p class='noindent'><span class='cmbx-9'>Authorship. </span><span class='cmr-9'>This overview was written with AI assistance (Devin, an AI system built by Cognition AI). The author
      </span><span class='cmr-9'>has worked through only the proof of the</span> <img alt='O(nlnn)  ' class='math' src='main10x.svg' /> <span class='cmr-9'>gap in Section 1; Sections 2 and 3 summarize results produced
-     </span><span class='cmr-9'>by the AI system, which the author has not verified. The same holds for Section 5. The</span> <img alt='(32 + o(1))  ' class='math' src='main11x.svg' /> <span class='cmr-9'>theorem and the rectangle theorem are certified by the Lean proof.</span>
+     </span><span class='cmr-9'>by the AI system, which the author has not verified. The same holds for Section 5. The</span> <img alt='(32 + o(1))  ' class='math' src='main11x.svg' /> <span class='cmr-9'>theorem and the two rectangle theorems are certified by the Lean proof.</span>
 </p>
 </section>
    <h3 class='likesectionHead'><a id='x1-1000'></a>Contents</h3>
@@ -935,66 +938,123 @@ f2(S2   )− f2(S2 ) = (ξj − ξ′j)Δf2(T)  ' class='math' src='main508x.svg
 <!-- l. 624 --><p class='noindent'>
 </p>
    <h3 class='sectionHead'><span class='titlemark'>5   </span> <a id='xr-10005'></a>Latin rectangles</h3>
-<!-- l. 44 --><p class='noindent'>A <img alt='k × n  ' class='math' src='rect9x.svg' /> Latin rectangle is a <img alt='k × n  ' class='math' src='rect10x.svg' /> array with entries in <img alt='{1,...,n } ' class='math' src='rect11x.svg' /> and no repeated symbol in a row or a column; <img alt='L (k,n)  ' class='math' src='rect12x.svg' /> is
-their number, so <img alt='Ln = L (n,n)  ' class='math' src='rect13x.svg' />. Erdős Problem 725 <span class='cite'>[<a href='#XEP'>14</a>]</span> asks for a formula <img alt='A(k,n)  ' class='math' src='rect14x.svg' /> with <img alt='L(k,n)∕A(k,n) → 1  ' class='math' src='rect15x.svg' /> for all
-<img alt='k ≤ n  ' class='math' src='rect16x.svg' />.
+<!-- l. 50 --><p class='noindent'>A <img alt='k × n  ' class='math' src='rs12x.svg' /> Latin rectangle is a <img alt='k × n  ' class='math' src='rs13x.svg' /> array with entries in <img alt='{1,...,n } ' class='math' src='rs14x.svg' /> and no repeated symbol in a row or a column; <img alt='L (k,n)  ' class='math' src='rs15x.svg' /> is
+their number, so <img alt='Ln = L (n,n)  ' class='math' src='rs16x.svg' />. Erdős Problem 725 <span class='cite'>[<a href='#XEP'>14</a>]</span> asks for a formula <img alt='A(k,n)  ' class='math' src='rs17x.svg' /> with <img alt='L(k,n)∕A(k,n) → 1  ' class='math' src='rs18x.svg' /> for all
+<img alt='k ≤ n  ' class='math' src='rs19x.svg' />.
 </p>
-<!-- l. 48 --><p class='noindent'><span class='paragraphHead'><a id='xr-20005'></a><span class='cmbx-10'>Known results.</span></span>
-   With <img alt='(n)k = n(n − 1)⋅⋅⋅(n− k + 1)  ' class='math' src='rect17x.svg' />, Godsil and McKay <span class='cite'>[<a href='#XGM'>15</a>]</span> proved for <img alt='k = o(n6∕7)  ' class='math' src='rect18x.svg' /> that
+<!-- l. 54 --><p class='noindent'><span class='paragraphHead'><a id='xs-20005'></a><span class='cmbx-10'>Known results.</span></span>
+   With <img alt='(n)k = n(n − 1)⋅⋅⋅(n− k + 1)  ' class='math' src='rs20x.svg' />, Godsil and McKay <span class='cite'>[<a href='#XGM'>15</a>]</span> proved for <img alt='      6∕7
+k = o(n  )  ' class='math' src='rs21x.svg' /> that
 </p>
    <div class='math-display'>
-<img alt='                      k (n-)k-n    k- −n∕2 −k∕2
-L(k,n) ∼ GM (k,n) = (n!) (nk ) (1− n )   e    ,
-' class='math-display' src='rect19x.svg' /></div>
-<!-- l. 52 --><p class='indent'>   and Li <span class='cite'>[<a href='#XLi'>16</a>]</span> extended this to all <img alt='k = o(n)  ' class='math' src='rect20x.svg' />. For <img alt='k  ' class='math' src='rect21x.svg' /> proportional to <img alt='n  ' class='math' src='rect22x.svg' /> we found only the classical bounds from the van der
+<img alt='                        (n )      k
+L(k,n) ∼ GM (k,n) = (n!)k(--kk )n(1−--)−n∕2e−k∕2,
+                        n        n
+' class='math-display' src='rs22x.svg' /></div>
+<!-- l. 58 --><p class='indent'>   and Li <span class='cite'>[<a href='#XLi'>16</a>]</span> extended this to all <img alt='k = o(n)  ' class='math' src='rs23x.svg' />. For <img alt='k  ' class='math' src='rs24x.svg' /> proportional to <img alt='n  ' class='math' src='rs25x.svg' /> we found only the classical bounds from the van der
 Waerden and Brègman theorems,
+                                                                                                     
+                                                                                                     
 </p>
    <div class='math-display'>
 <img alt='                           n
 (n!)k((n-)k)n ≤  L(k,n) ≤    ∏    (d!)n∕d,
      nk                 d=n −k+1
-' class='math-display' src='rect23x.svg' /></div>
-<!-- l. 55 --><p class='indent'>   whose logarithms differ by <img alt='12(ln11−α − α)nlnn +O (n)  ' class='math' src='rect24x.svg' /> for <img alt='k = ⌊αn⌋ ' class='math' src='rect25x.svg' />, and by <img alt='Θ(n ln2n)  ' class='math' src='rect26x.svg' /> for <img alt='k = n  ' class='math' src='rect27x.svg' />.
+' class='math-display' src='rs26x.svg' /></div>
+<!-- l. 61 --><p class='indent'>   whose logarithms differ by <img alt='12(ln11−α − α)nlnn +O (n)  ' class='math' src='rs27x.svg' /> for <img alt='k = ⌊αn⌋ ' class='math' src='rs28x.svg' />, and by <img alt='Θ(n ln2n)  ' class='math' src='rs29x.svg' /> for <img alt='k = n  ' class='math' src='rs30x.svg' />.
 </p>
-<!-- l. 58 --><p class='noindent'><span class='paragraphHead'><a id='xr-30005'></a><span class='cmbx-10'>The new result.</span></span>
-   It is proved in <span class='cite'>[<a href='#Xrect'>3</a>]</span> and formalized in Lean.
+<!-- l. 64 --><p class='noindent'><span class='paragraphHead'><a id='xs-30005'></a><span class='cmbx-10'>The new results.</span></span>
+   They are proved in <span class='cite'>[<a href='#Xrect'>3</a>]</span> and formalized in Lean.
 </p>
    <div class='newtheorem'>
-<!-- l. 60 --><p class='noindent'><span class='head'>
-<a id='xr-3001r8'></a>
-<span class='cmbx-10'>Theorem 8.</span>  </span> <span class='cmti-10'>For all</span> <img alt='0 ≤ k &lt; n  ' class='math' src='rect28x.svg' /><span class='cmti-10'>,</span>
+<!-- l. 66 --><p class='noindent'><span class='head'>
+<a id='xs-3001r8'></a>
+<span class='cmbx-10'>Theorem 8.</span>  </span> <span class='cmti-10'>For all</span> <img alt='0 ≤ k &lt; n  ' class='math' src='rs31x.svg' /><span class='cmti-10'>,</span>
 </p>
    <div class='math-display'>
 <img alt='|ln L(k,n)− ln GM (k,n)| ≤ 3032-nlnn + 198 n,
-' class='math-display' src='rect29x.svg' /></div>
-<!-- l. 63 --><p class='indent'>   <span class='cmti-10'>and</span> <img alt='lnL(k,n) = lnGM (k,n)+ o(n lnn )  ' class='math' src='rect30x.svg' /> <span class='cmti-10'>for every sequence</span> <img alt='k = k(n) &lt; n  ' class='math' src='rect31x.svg' /><span class='cmti-10'>.</span>
+' class='math-display' src='rs32x.svg' /></div>
+<!-- l. 69 --><p class='indent'>   <span class='cmti-10'>and</span> <img alt='lnL(k,n) = lnGM (k,n)+ o(n lnn )  ' class='math' src='rs33x.svg' /> <span class='cmti-10'>for every sequence</span> <img alt='k = k(n) &lt; n  ' class='math' src='rs34x.svg' /><span class='cmti-10'>.</span>
 </p>
    </div>
-<!-- l. 64 --><p class='indent'>
-</p><!-- l. 66 --><p class='indent'>   So the formula of Godsil and McKay gives <img alt='L(k,n)  ' class='math' src='rect32x.svg' /> up to a factor <img alt=' o(nlnn)
-e  ' class='math' src='rect33x.svg' /> for every number of rows. For <img alt='k = ⌊αn⌋ ' class='math' src='rect34x.svg' /> this
-determines the coefficient of <img alt='n ln n  ' class='math' src='rect35x.svg' /> in <img alt='lnL(k,n)  ' class='math' src='rect36x.svg' />: the classical lower bound is correct up to <img alt=' o(n lnn)
-e  ' class='math' src='rect37x.svg' />. For <img alt='k = o(n)  ' class='math' src='rect38x.svg' /> the
-theorem is much weaker than <span class='cite'>[<a href='#XGM'>15</a>, <a href='#XLi'>16</a>]</span>, and in no range does it give the factor <img alt='1 + o(1)  ' class='math' src='rect39x.svg' /> that Problem 725 asks
+<!-- l. 70 --><p class='indent'>
+</p><!-- l. 72 --><p class='indent'>   So the formula of Godsil and McKay gives <img alt='L(k,n)  ' class='math' src='rs35x.svg' /> up to a factor <img alt=' o(nlnn)
+e  ' class='math' src='rs36x.svg' /> for every number of rows. For <img alt='k = ⌊αn⌋ ' class='math' src='rs37x.svg' /> this
+determines the coefficient of <img alt='n ln n  ' class='math' src='rs38x.svg' /> in <img alt='lnL(k,n)  ' class='math' src='rs39x.svg' />: the classical lower bound is correct up to <img alt=' o(n lnn)
+e  ' class='math' src='rs40x.svg' />. For <img alt='k = o(n)  ' class='math' src='rs41x.svg' /> the
+theorem is much weaker than <span class='cite'>[<a href='#XGM'>15</a>, <a href='#XLi'>16</a>]</span>, and in no range does it give the factor <img alt='1 + o(1)  ' class='math' src='rs42x.svg' /> that Problem 725 asks
 for.
 </p>
-<!-- l. 72 --><p class='noindent'><span class='paragraphHead'><a id='xr-40005'></a><span class='cmbx-10'>Proof.</span></span>
-   Let <img alt='      n d! d−1(d−1)(n−d)
-Pd = d  dd( d )  ' class='math' src='rect40x.svg' />. By the permanent inequality of Gurvits <span class='cite'>[<a href='#XLS'>11</a>]</span>, every Latin rectangle with <img alt='d  ' class='math' src='rect41x.svg' /> unused symbols in
-each column can be extended by one row in at least <img alt='Pd  ' class='math' src='rect42x.svg' /> ways, so <img alt='L (k + 1,n ) ≥ L(k,n)Pn−k  ' class='math' src='rect43x.svg' />. Using this for the first <img alt='k  ' class='math' src='rect44x.svg' /> rows and
-for the last <img alt='n − k  ' class='math' src='rect45x.svg' /> rows,
+   <div class='newtheorem'>
+<!-- l. 78 --><p class='noindent'><span class='head'>
+<a id='xs-3002r9'></a>
+<span class='cmbx-10'>Theorem 9.</span>  </span> <span class='cmti-10'>For all</span> <img alt='0 ≤ k ≤ n − 3  ' class='math' src='rs43x.svg' /><span class='cmti-10'>,</span>
+</p>
+                                                                                                     
+                                                                                                     
+   <div class='math-display'>
+<img alt='|lnL(k,n)− lnGM (k,n)| ≤ 137n ln-n---.
+                               n− k
+' class='math-display' src='rs44x.svg' /></div>
+<!-- l. 81 --><p class='indent'>   <span class='cmti-10'>In particular the difference is at most</span> <img alt='137ln(1∕η) ⋅n  ' class='math' src='rs45x.svg' /> <span class='cmti-10'>for</span> <img alt='k ≤ (1− η)n  ' class='math' src='rs46x.svg' /><span class='cmti-10'>, and at most</span> <img alt='274 k  ' class='math' src='rs47x.svg' /> <span class='cmti-10'>for</span> <img alt='k ≤ n ∕2  ' class='math' src='rs48x.svg' /><span class='cmti-10'>.</span>
+</p>
+   </div>
+<!-- l. 83 --><p class='indent'>
+</p><!-- l. 85 --><p class='indent'>   So for <img alt='k  ' class='math' src='rs49x.svg' /> proportional to <img alt='n  ' class='math' src='rs50x.svg' /> the formula of Godsil and McKay gives <img alt='L(k,n)  ' class='math' src='rs51x.svg' /> up to a factor <img alt='eO (n)  ' class='math' src='rs52x.svg' />, where the classical bounds
+differ by <img alt='eΘ(n lnn)  ' class='math' src='rs53x.svg' />. This is still far from the factor <img alt='1+ o(1)  ' class='math' src='rs54x.svg' /> of Problem 725, and an error of order <img alt='n  ' class='math' src='rs55x.svg' /> in <img alt='ln L(k,n)  ' class='math' src='rs56x.svg' /> is the limit of
+the method, because the lower and upper bounds for one row differ by a constant factor. Theorem <a href='#xs-3002r9'>9<!-- tex4ht:ref: thm:rectsharp  --></a> is the stronger of the two
+when <img alt='n − k = n1−o(1)  ' class='math' src='rs57x.svg' /> and Theorem <a href='#xs-3001r8'>8<!-- tex4ht:ref: thm:rect  --></a> when <img alt='n− k ≤ n1−c  ' class='math' src='rs58x.svg' />.
+</p>
+<!-- l. 92 --><p class='noindent'><span class='paragraphHead'><a id='xs-40005'></a><span class='cmbx-10'>Proof of Theorem 8.</span></span>
+   Let <img alt='P  = dn d!(d−1)(d−1)(n−d)
+  d     dd  d  ' class='math' src='rs59x.svg' />. By the permanent inequality of Gurvits <span class='cite'>[<a href='#XLS'>11</a>]</span>, every Latin rectangle with <img alt='d  ' class='math' src='rs60x.svg' /> unused symbols in
+each column can be extended by one row in at least <img alt='P
+ d  ' class='math' src='rs61x.svg' /> ways, so <img alt='L (k + 1,n ) ≥ L(k,n)P
+                   n−k  ' class='math' src='rs62x.svg' />. Using this for the first <img alt='k  ' class='math' src='rs63x.svg' /> rows and
+for the last <img alt='n − k  ' class='math' src='rs64x.svg' /> rows,
 </p>
    <div class='math-display'>
 <img alt='  ∏n                      Ln                            ∑n                 ∑n
        Pd  ≤ L(k,n) ≤  ∏n-−k---,   so    0 ≤ lnL(k,n)−       lnPd ≤ lnLn −    ln Pd.
 d=n−k+1                  d=1 Pd                       d=n−k+1              d=1
-' class='math-display' src='rect46x.svg' /></div>
-<!-- l. 78 --><p class='indent'>   The right side does not depend on <img alt='k  ' class='math' src='rect47x.svg' />, and it is <img alt='o(nlnn)  ' class='math' src='rect48x.svg' />: this is the theorem for squares together with
+' class='math-display' src='rs65x.svg' /></div>
+<!-- l. 98 --><p class='indent'>   The right side does not depend on <img alt='k  ' class='math' src='rs66x.svg' />, and it is <img alt='o(nlnn)  ' class='math' src='rs67x.svg' />: this is the theorem for squares together with
 <img alt='∑            2          3
-  d≤n ln Pd ≥ n (lnn − 2)+ 2nlnn − n  ' class='math' src='rect49x.svg' />, which is how the lower bound for squares is proved. Finally
+  d≤n ln Pd ≥ n (lnn − 2)+ 2nlnn − n  ' class='math' src='rs68x.svg' />, which is how the lower bound for squares is proved. Finally
 <img alt='∑n
-  d=n− k+1ln Pd = lnGM (k,n) +O (n)  ' class='math' src='rect50x.svg' /> uniformly in <img alt='k &lt; n  ' class='math' src='rect51x.svg' />, by Stirling’s formula. Any sharper bound for squares, such as the
+  d=n− k+1ln Pd = lnGM (k,n) +O (n)  ' class='math' src='rs69x.svg' /> uniformly in <img alt='k &lt; n  ' class='math' src='rs70x.svg' />, by Stirling’s formula. Any sharper bound for squares, such as the
 one of <span class='cite'>[<a href='#Xrate'>2</a>]</span>, carries over to all rectangles in the same way.
+</p>
+<!-- l. 105 --><p class='noindent'><span class='paragraphHead'><a id='xs-50005'></a><span class='cmbx-10'>Proof of Theorem 9.</span></span>
+   Here the upper bound is also obtained row by row. Let <img alt='d = n− k ≥ 4  ' class='math' src='rs71x.svg' />. The lower bound for one row is
+<img alt='L (k + 1,n ) ≥ L(k,n)Pd  ' class='math' src='rs72x.svg' /> as above. For the upper bound, the entropy bound for rows with many free symbols (the dense row
+bound of <span class='cite'>[<a href='#Xmain'>1</a>]</span>) is applied to the last row <img alt='σ  ' class='math' src='rs73x.svg' /> of a uniformly random <img alt='(k+ 1)× n  ' class='math' src='rs74x.svg' /> Latin rectangle, given the first <img alt='k  ' class='math' src='rs75x.svg' />
+rows:
+</p>
+   <div class='math-display'>
+<img alt='                                                  n
+lnL(k+ 1,n) ≤ ln L(k,n )+ n(lnd − 1)+ ln d− 12 lnn + 137d-.
+                                                                                                     
+                                                                                                     
+' class='math-display' src='rs76x.svg' /></div>
+<!-- l. 111 --><p class='indent'>   The proof of that bound uses the Latin square only through one estimate: the expected number <img alt='Q  ' class='math' src='rs77x.svg' /> of triples <img alt='(u,x,w )  ' class='math' src='rs78x.svg' />, with
+<img alt='u,x  ' class='math' src='rs79x.svg' /> columns and <img alt='w  ' class='math' src='rs80x.svg' /> a symbol, such that <img alt='w  ' class='math' src='rs81x.svg' /> is unused in <img alt='u  ' class='math' src='rs82x.svg' /> and in <img alt='x  ' class='math' src='rs83x.svg' /> and <img alt='σ(x)  ' class='math' src='rs84x.svg' /> is unused in <img alt='u  ' class='math' src='rs85x.svg' />, must be at
+most about <img alt='d3  ' class='math' src='rs86x.svg' />. For squares this came from the symmetry between all <img alt='n  ' class='math' src='rs87x.svg' /> rows. For rectangles it follows from
+the Cauchy–Schwarz inequality. Let <img alt='X  ' class='math' src='rs88x.svg' /> be an <img alt='m × n  ' class='math' src='rs89x.svg' /> Latin rectangle, <img alt='D = n− m  ' class='math' src='rs90x.svg' />, and <img alt='c(u,x)  ' class='math' src='rs91x.svg' /> the number of
+symbols unused in both columns <img alt='u  ' class='math' src='rs92x.svg' /> and <img alt='x  ' class='math' src='rs93x.svg' />. Summing <img alt='Q  ' class='math' src='rs94x.svg' /> over the choice of the row <img alt='σ  ' class='math' src='rs95x.svg' /> among the <img alt='m  ' class='math' src='rs96x.svg' /> rows of <img alt='X  ' class='math' src='rs97x.svg' />
+gives
+</p>
+   <div class='math-display'>
+<img alt='∑  c(u,x)(D − c(u,x )) ≤  nD3 − D4 = mD3,
+u,x
+' class='math-display' src='rs98x.svg' /></div>
+<!-- l. 119 --><p class='indent'>   because <img alt='∑
+  u,xc(u,x) = nD2  ' class='math' src='rs99x.svg' /> and so <img alt='∑
+  u,xc(u,x)2 ≥ D4  ' class='math' src='rs100x.svg' />. The rows of a uniformly random rectangle can be permuted, so the
+expectation of <img alt='Q  ' class='math' src='rs101x.svg' /> for the last row is at most <img alt='D3  ' class='math' src='rs102x.svg' />. Finally both one-row bounds differ from <img alt='lnGM (k + 1,n )− ln GM (k,n )  ' class='math' src='rs103x.svg' /> by at
+most <img alt='137n∕d  ' class='math' src='rs104x.svg' />, and <img alt='∑j&lt;k -n- ≤ nln-n-
+     n−j      n−k  ' class='math' src='rs105x.svg' />.
+</p><!-- l. 124 --><p class='noindent'>
 </p>
    <h3 class='likesectionHead'><a id='x1-170004'></a>References</h3>
 <!-- l. 624 --><p class='noindent'>
@@ -1007,8 +1067,8 @@ one of <span class='cite'>[<a href='#Xrate'>2</a>]</span>, carries over to all r
   [2]<span class='bibsp'>   </span></span><a id='Xrate'></a><span class='cmti-10'>An explicit error term for the number of Latin squares</span>, accompanying note (<a href='latin_rate.pdf'><span class='cmtt-10'>latin_rate.pdf</span></a>).
     </p>
     <p class='bibitem'><span class='biblabel'>
-  [3]<span class='bibsp'>   </span></span><a id='Xrect'></a><span class='cmti-10'>The  number  of  Latin  rectangles:  the  Godsil–McKay  formula  up  to</span>  <img alt='eo(n lnn)   ' class='math' src='rect53x.svg' />  <span class='cmti-10'>for  every  number  of  rows</span>,
-    accompanying note (<a href='latin_rectangles.pdf'><span class='cmtt-10'>latin_rectangles.pdf</span></a>).
+  [3]<span class='bibsp'>   </span></span><a id='Xrect'></a><span class='cmti-10'>The  number  of  Latin  rectangles:  the  Godsil–McKay  formula  for  every  number  of  rows</span>,  accompanying  note
+    (<a href='latin_rectangles.pdf'><span class='cmtt-10'>latin_rectangles.pdf</span></a>).
     </p>
     <p class='bibitem'><span class='biblabel'>
   [4]<span class='bibsp'>   </span></span><a id='XvLW'></a>J. H. van Lint, R. M. Wilson, <span class='cmti-10'>A Course in Combinatorics</span>, Cambridge University Press, 1992, Chapter 17.
