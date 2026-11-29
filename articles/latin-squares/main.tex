@@ -30,6 +30,8 @@
 
 \maketitle
 
+\noindent This Thursday, while solving \href{https://artofproblemsolving.com/community/c6h1629925p10229024}{Polish 2018 P6}, I remembered the well-known fact that a complete graph on an odd number of vertices can be decomposed into Hamiltonian cycles, which led me to wonder how many such decompositions there are. After asking Gemini, I was informed that this is an open problem where the lower and upper bounds are quite far apart from each other. I jokingly told my friend ``there ain't nothing a Devin Max subscription can't beat'' and decided to just have Devin Ultra try to come up with a better bound. After around an hour of thinking it came back with $H(K_n)=\big((1+o(1))\,n/e^2\big)^{n^2/2}$ (a claim that has not been formally verified). It then claimed that the method could be used to improve the asymptotics for Latin squares, and several days and a lot of prompting later it had produced improved bounds on the number of Latin squares, together with a Lean formalization.
+
 \begin{abstract}
 Let $L_n$ be the number of Latin squares of order $n$. The classical bounds, from the van der
 Waerden permanent bound and Br\'egman's theorem, determine $L_n$ up to a factor
