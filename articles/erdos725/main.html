@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang='en-US'>
+<head><title>Resolving Erdős Problem 725</title>
+<meta charset='utf-8' />
+<meta content='width=device-width,initial-scale=1' name='viewport' />
+<meta name="description" content="An asymptotic formula for the number of k × n Latin rectangles for every k ≤ n, including Latin squares, formally verified in Lean 4." />
+<link href='../latin-squares/main.css' rel='stylesheet' type='text/css' />
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body{max-width:900px;margin:0 auto;padding:0 16px 48px;line-height:1.5;}
+.res-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 24px;}
+.res-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #c8c8c8;border-radius:6px;color:#222;text-decoration:none;font-family:Tahoma,sans-serif;font-size:14px;background:#fafafa;}
+.res-link:hover{background:#eee;}
+.titleHead{text-align:center;}
+.author,.date{text-align:center;}
+.paper{width:100%;height:92vh;border:1px solid #c8c8c8;border-radius:6px;margin-top:1.5em;}
+.thm{border-left:3px solid #c8c8c8;padding:0.2em 1em;margin:1.2em 0;}
+</style>
+</head><body>
+<div class='maketitle'>
+<h1 style="text-align: center;font-family: Tahoma, sans-serif;font-size: 35px;cursor:pointer;" onclick="window.location.href='https://mrmineev.github.io/'">MrMineev</h1>
+<div class="res-links">
+<a class="res-link" href="https://github.com/MrMineev/erdos725"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> GitHub: Lean proof</a>
+<a class="res-link" href="erdos725.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg> Paper (PDF)</a>
+</div>
+<h2 class='titleHead'>Resolving Erdős Problem 725</h2>
+<div class='author'>Daniel Alex Mineev</div>
+<div class='date'>November 2026</div>
+</div>
+
+<p>Let \(L(k,n)\) be the number of \(k\times n\) Latin rectangles.
+<a href="https://www.erdosproblems.com/725">Erdős Problem 725</a> asks for an asymptotic formula
+for \(L(k,n)\).</p>
+
+<div class="thm">
+<p><b>Theorem.</b> As \(n\to\infty\), uniformly for \(0\le k\le n-1\),</p>
+\[L(k,n)\sim(n!)^k\left(\frac{n!}{(n-k)!}\right)^{2n}\frac{((n-k)n)!}{(n^2)!}\,e^{-\frac k2+\frac k{3n}}.\]
+<p><b>Corollary.</b> The number of Latin squares of order \(n\) satisfies</p>
+\[L(n,n)=L(n-1,n)\sim e^{5/6-n/2}\,\frac{(n!)^{3n}}{(n^2)!}.\]
+</div>
+
+<p>The theorem is formally verified in Lean 4, without hypotheses, for the definition of
+\(L(k,n)\) in the <a href="https://github.com/google-deepmind/formal-conjectures">Formal
+Conjectures</a> library; the Lean proof is in the
+<a href="https://github.com/MrMineev/erdos725">GitHub repository</a>. The proof was found, written
+and formalised by AI agents (Devin, Cognition AI), directed by the author.</p>
+
+<p>The paper follows. If it does not display, <a href="erdos725.pdf">open the PDF</a>.</p>
+
+<iframe class="paper" src="erdos725.pdf" title="Resolving Erdős Problem 725"></iframe>
+</body></html>
