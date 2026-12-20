@@ -58,6 +58,51 @@
   border: 2px solid #000000;
 }
 
+.article-folder {
+  width: 90%;
+  margin-top: 2%;
+}
+
+.article-folder summary {
+  cursor: pointer;
+  padding: 1rem;
+  font: bold 1.3rem 'Trebuchet MS', sans-serif;
+  background: #eafff3;
+  border: 2px solid black;
+  border-radius: 20px 0 20px 20px;
+  box-shadow: 5px 5px black;
+}
+
+.article-folder summary:hover,
+.article-folder summary:focus-visible {
+  background: #ccf4dc;
+}
+
+.article-folder .fa-folder {
+  margin: 0 0.35em;
+  color: #287552;
+}
+
+.article-folder .post-container {
+  width: 96%;
+  height: auto;
+  min-height: 200px;
+  margin-left: 4%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-folder .content-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-folder .publication-date {
+  position: static;
+  margin-top: auto;
+  text-align: right;
+}
+
 .post-container {
   background-color: rgb(249, 242, 232);
   position: relative;
@@ -70,6 +115,10 @@
   box-shadow: 5px 5px#000000;
   box-sizing: border-box;
   overflow: hidden;
+}
+
+.post-container[hidden] {
+  display: none;
 }
 
 .publication-date {
@@ -115,6 +164,22 @@
 }
 
 @media only screen and (max-width: 768px) {
+  .article-folder {
+    margin: 20px 0 0 5%;
+  }
+
+  .article-folder .post-container {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 70px;
+  }
+
+  .article-folder .article-name,
+  .article-folder .article-description {
+    position: static;
+    margin: 0 0 0.5em;
+  }
+
   .article-name {
     position: absolute;
     margin-top: 75px;
