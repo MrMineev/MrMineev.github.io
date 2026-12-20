@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang='en-US'>
+<head><title>The Asymptotics of Sudoku</title>
+<meta charset='utf-8' />
+<meta content='width=device-width,initial-scale=1' name='viewport' />
+<meta name="description" content="How many Sudoku grids are there? Asymptotic formulas for labelled Sudoku squares, rectangles of any height and rectangles of whole boxes, verified in Lean 4." />
+<link href='../latin-squares/main.css' rel='stylesheet' type='text/css' />
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body{max-width:900px;margin:0 auto;padding:0 16px 48px;line-height:1.5;}
+.res-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 24px;}
+.res-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #c8c8c8;border-radius:6px;color:#222;text-decoration:none;font-family:Tahoma,sans-serif;font-size:14px;background:#fafafa;}
+.res-link:hover{background:#eee;}
+.titleHead{text-align:center;}
+.author,.date{text-align:center;}
+.paper{width:100%;height:92vh;border:1px solid #c8c8c8;border-radius:6px;margin-top:1.5em;}
+.thm{border-left:3px solid #c8c8c8;padding:0.2em 1em;margin:1.2em 0;}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:4px 0;}
+</style>
+</head><body>
+<div class='maketitle'>
+<h1 style="text-align: center;font-family: Tahoma, sans-serif;font-size: 35px;"><a href="../../" style="color:inherit;text-decoration:none;">MrMineev</a></h1>
+<div class="res-links">
+<a class="res-link" href="https://github.com/MrMineev/sudoku-asymptotics">
+<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> GitHub: Lean proof</a>
+<a class="res-link" href="sudoku.pdf">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#d93025" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#fff" opacity=".55" d="M14 2l6 6h-6z"/><text x="12" y="17.5" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="bold" fill="#fff" text-anchor="middle">PDF</text></svg> Paper (PDF)</a>
+</div>
+<h2 class='titleHead'>The Asymptotics of Sudoku</h2>
+<div class='author'>Daniel Alex Mineev and Devin<sup>*</sup></div>
+<div class='date'>December 2026</div>
+</div>
+
+<p>After having Devin solve the problem of asymptotics of Latin squares, I thought Sudoku shouldn't be much more difficult and indeed Devin doesn't disappoint.</p>
+
+<p>Fix an integer \(m\ge2\). Take a Latin square of order \(N=m^2\) and require each of the \(m^2\) aligned
+\(m\times m\) boxes to contain every symbol exactly once. How many such squares are there?
+Write \(S(m)\) for this number, counting different labellings separately. Ordinary Sudoku
+is the case \(m=3\).</p>
+
+<div class="thm">
+<p><b>Theorem (Sudoku squares).</b> As \(m\to\infty\),</p>
+\[
+S(m)\sim \frac{(m!)^{2mN}}{(N!)^N}
+\left(\frac{(N!)^{2m}}{(m^3)!}\right)^{2m}
+e^{-m^2+3m/2-1/6}.
+\]
+</div>
+
+<p>Here \(\sim\) means that the ratio tends to one. As with
+<a href="../erdos725/main.html">Erdős Problem 725</a>, we can also count rectangles.
+There are two ways to cut a Sudoku square. We can stop after any number of rows,
+even halfway through a box, or we can take a rectangle of whole boxes with
+neither side fixed. We count each valid filling once, regardless of how many
+ways it can be completed to a square.</p>
+
+<p>Call a horizontal line of boxes a <i>band</i> and a vertical one a <i>stack</i>.
+If we record only the row occupied by each symbol in a box, there are
+\(x=N!/(m!)^m\) possible records. Each row occurs \(m\) times.
+Write \((a)_b=a!/(a-b)!\) and put</p>
+\[
+T_*=\frac{(N!)^{2m}}{(m^3)!}\,e^{-m/2+3/4-1/(12m)},
+\qquad B_*=(m!)^N T_*.
+\]
+<p>Then \(B_*\) estimates the number of valid full bands. More generally,
+let \(T_{*,j}\) estimate the number of ordered lists of \(j\) records in which
+no symbol is assigned the same row twice. Set \(T_{*,m-1}=T_{*,m}=T_*\).
+For \(0\le j\le m-2\), put</p>
+\[
+T_{*,j}=(m)_j^N
+\frac{(N!)^{m+j}\bigl(N(m-j)\bigr)!}
+{(m^3)!\,(m!)^{jm}\bigl((m(m-j))!\bigr)^m}
+e^{-j/2+j/(4m)+j/(6m^2)}.
+\]
+
+<div class="thm">
+<p><b>Theorem (rectangles of whole boxes).</b> Let \(S_{\ell,k}(m)\) count fillings
+of \(\ell\) bands and \(k\) stacks, i.e. \(\ell m\) rows and \(km\) columns.
+Every box contains all \(N\) symbols and no symbol repeats in a row or column.
+Uniformly for \(1\le\ell,k\le m\),</p>
+\[
+S_{\ell,k}(m)\sim (N!)^{\ell k}
+\left(\frac{T_{*,k}}{x^k}\right)^\ell
+\left(\frac{T_{*,\ell}}{x^\ell}\right)^k.
+\]
+<p><b>Corollary (complete bands).</b> Write \(P_H\) for the number of valid
+full-width rectangles of height \(H\). Taking all \(m\) stacks gives</p>
+\[
+P_{km}\sim B_*^k\left(\frac{T_{*,k}}{x^k}\right)^m.
+\]
+</div>
+
+<p>What if we add \(h\) more rows, with \(0\le h&lt;m\)? In each stack the unfinished
+box now forbids one column for each of \(mh\) symbols, \(h\) symbols per column.
+Record columns rather than rows in the \(k\) complete boxes above it. Write
+\(U_*(k,h)\) for the analogue of \(T_{*,k}\) with these exclusions.
+Thus \(U_*(k,0)=T_{*,k}\).
+At the endpoints,</p>
+\[
+U_*(0,h)=1,\qquad U_*(m-1,h)=T_*\frac{(m)_h^m}{(N)_{mh}},
+\qquad U_*(m,0)=T_*.
+\]
+<p>For \(1\le k\le m-2\), let \(t=h/m\), \(d=m-k-t\) and \(z=t(1-t)\). Then</p>
+\[
+\begin{aligned}
+U_*(k,h)={}&(m)_k^{N-mh}(m-1)_k^{mh}
+\frac{(N!)^k(Nd)!\bigl((N-h)!\bigr)^m}
+{\bigl(m(N-h)\bigr)!(m!)^{km}\bigl((md)!\bigr)^m}\\
+&{}\times\exp\!\left(-\frac{k}{2}+\frac{k}{4m}+\frac{k}{6m^2}
++\frac{kz}{2md}+\frac{z^2}{4md^2}\right).
+\end{aligned}
+\]
+
+<div class="thm">
+<p><b>Theorem (arbitrary height).</b> Write \(H=km+h\), where \(0\le h&lt;m\).
+Each row is a permutation of the \(N\) symbols, and no symbol repeats in any column
+or occupied part of a box. Uniformly for \(0\le H\le N\),</p>
+\[
+P_{km+h}\sim B_*^k\,(m!)^{mh}T_{*,h}
+\left(\frac{U_*(k,h)}{x^k}\right)^m.
+\]
+</div>
+
+<p><b>How good is the approximation?</b> For \(4\times4\) Sudoku the square
+formula gives about \(282\) instead of \(288\), an underestimate of \(2.08\%\).
+For \(9\times9\) Sudoku it gives about \(7.68\times10^{21}\) instead of
+\(6\,670\,903\,752\,021\,072\,936\,960\), an overestimate of \(15.07\%\).
+The paper's estimates give relative errors of \(O(m^{-1/4})\) for squares
+and \(O(m^{-3/20})\) uniformly for rectangles. They do not give a numerical
+error guarantee for a particular \(m\).</p>
+
+<p>We can separate the error in estimating a single band from the error in
+treating rows and columns as independent. Let \(p_j\) be the <i>exact</i>
+probability of no row repeats in \(j\) independently and uniformly filled
+boxes placed side by side. By transposition this is also the probability
+of no column repeats in a stack of \(j\) boxes.</p>
+
+<div class="thm">
+<p><b>Dependence estimate.</b> Uniformly for \(1\le\ell,k\le m\),</p>
+\[
+Q_{\ell,k}:=\frac{S_{\ell,k}(m)}{(N!)^{\ell k}p_k^\ell p_\ell^k}
+=1+O(m^{-4}).
+\]
+<p>For the square, the paper also gives the first correction:</p>
+\[
+Q_{m,m}=1+\frac{1+o(1)}{8m^4}.
+\]
+</div>
+
+<p>Writing \(T_j\) for the exact count estimated by \(T_{*,j}\), we have
+\(p_j=T_j/x^j=(T_{*,j}/x^j)(1+o(1/m))\) uniformly in \(j\).
+The paper bounds the relative error per line by \(O(m^{-5/4})\) for full
+lines and \(O(m^{-23/20})\) in general. Multiplying up to \(2m\) such factors
+gives the rates above, rather than \(O(m^{-4})\).</p>
+
+<p>For the arbitrary-height formula, let \(B\) and \(U(k,h)\) denote
+the exact counts estimated by \(B_*\) and \(U_*(k,h)\).
+The paper gives the corresponding dependence bound even when the last band
+is incomplete:</p>
+\[
+P_{km+h}=B^k(m!)^{mh}T_h\left(\frac{U(k,h)}{x^k}\right)^m
+\bigl(1+O(m^{-2})\bigr).
+\]
+
+<p>The paper gives a related variance estimate. Independently in each box of a
+full band, distribute the symbols uniformly among its columns, \(m\) per column.
+Let \(Y\) count the ways to order those columns internally so that every row is
+valid. Then \(\operatorname{Var}(Y)/(\mathbb E Y)^2\sim 1/(4m^2)\).</p>
+
+<p>The <a href="https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/Asymptotic.lean">square</a>,
+<a href="https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/WholeAsymptotic.lean">whole-box</a>
+and <a href="https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/RectangleAsymptotic.lean">arbitrary-height</a>
+ratio limits and the <a href="https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/WholeDependence.lean">\(O(m^{-4})\) dependence estimate</a>
+are formally verified in Lean 4 using only <a href="https://github.com/MrMineev/sudoku-asymptotics/blob/main/Audit.lean">standard axioms</a>.
+The rates for the explicit formulas, the first
+correction and the variance estimate are from the paper, not the Lean statements.</p>
+<p style="font-size: 0.9em;"><sup>*</sup>Devin is an AI software agent made by Cognition AI.
+The proof, its Lean formalisation and the paper were produced by Devin agents directed by the first author.</p>
+
+<p>The paper follows. If it does not display, <a href="sudoku.pdf">open the PDF</a>.</p>
+
+<iframe class="paper" src="sudoku.pdf" title="The Asymptotics of Sudoku"></iframe>
+</body></html>
